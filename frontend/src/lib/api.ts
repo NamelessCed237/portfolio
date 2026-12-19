@@ -4,25 +4,18 @@ const API_URL = (
 const API_ORIGIN = API_URL.replace(/\/api$/, "");
 const TOKEN_KEY = "admin_token";
 
-/** Normalize relative `/api/uploads/...`, malformed, or stale localhost upload URLs to the active API origin. */
+/**
+ * Upload URLs always point at the API that stores the file, so rebuild them from the
+ * active API origin. This also repairs URLs saved with a wrong host (missing TLD,
+ * localhost, double /api, relative path).
+ */
 export function resolveMediaUrl(url?: string | null): string {
   if (!url) return "";
   const trimmed = url.trim();
   if (!trimmed) return "";
 
   const uploadMatch = trimmed.match(/\/api\/uploads\/([^/?#]+(?:\?.*)?)$/i);
-  if (uploadMatch) {
-    const isAbsolute = /^https?:\/\//i.test(trimmed);
-    const isLocalUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(trimmed);
-    const isLocalHost =
-      typeof window !== "undefined" &&
-      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
-    const hasDoubleApi = /\/api\/api\/uploads\//i.test(trimmed);
-
-    if (!isAbsolute || hasDoubleApi || (!isLocalHost && isLocalUrl)) {
-      return `${API_ORIGIN}/api/uploads/${uploadMatch[1]}`;
-    }
-  }
+  if (uploadMatch) return `${API_ORIGIN}/api/uploads/${uploadMatch[1]}`;
 
   return trimmed;
 }
