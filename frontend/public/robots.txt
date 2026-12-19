@@ -1,4 +1,23 @@
+# Moteurs de recherche et assistants IA : tout le site public est ouvert.
 User-agent: *
+Allow: /
+Disallow: /admin
+
+# Crawlers IA (recherche et réponses). Autorisés explicitement.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-User
 Allow: /
 Disallow: /admin
 

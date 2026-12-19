@@ -1,3 +1,4 @@
+import { PageSeo } from "@/components/PageSeo";
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Home } from "lucide-react";
@@ -14,6 +15,7 @@ const NotFound = () => {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4">
+      <PageSeo page="notFound" path={location.pathname} noindex />
       <NetworkBackground className="opacity-40" />
       <div className="grid-bg absolute inset-0" />
       <div className="glow-blob left-1/4 top-1/3 h-72 w-72 bg-primary/25" />

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight } from "lucide-react";
+import { PageSeo } from "@/components/PageSeo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
@@ -25,6 +26,7 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <PageSeo page="blog" path="/blog" />
       <Navbar />
       <main className="container-px mx-auto max-w-5xl pb-20 pt-32">
         <span className="eyebrow mb-4">Blog</span>

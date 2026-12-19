@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
 import { api, resolveMediaUrl } from "@/lib/api";
+import { SITE_URL, breadcrumb, clip, useSeo } from "@/lib/seo";
 
 interface Bi { fr: string; en: string }
 interface Post {
@@ -34,6 +35,39 @@ const BlogPost = () => {
       .catch(() => { if (active) setState("error"); });
     return () => { active = false; };
   }, [slug]);
+
+  const cover = post?.cover ? resolveMediaUrl(post.cover) : undefined;
+  useSeo({
+    title: post ? post.title[lang] : "Blog",
+    description: post ? clip(post.excerpt[lang]) : lang === "fr" ? "Article du blog de Bike Cedric." : "Article from Bike Cedric's blog.",
+    path: `/blog/${slug}`,
+    image: cover,
+    type: "article",
+    noindex: state === "error",
+    lang,
+    jsonLd: post
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title[lang],
+            description: post.excerpt[lang],
+            image: cover,
+            ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+            keywords: post.tags.join(", "),
+            inLanguage: lang,
+            mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+            author: { "@id": `${SITE_URL}/#person` },
+            publisher: { "@id": `${SITE_URL}/#person` },
+          },
+          breadcrumb([
+            { name: lang === "fr" ? "Accueil" : "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title[lang], path: `/blog/${post.slug}` },
+          ]),
+        ]
+      : undefined,
+  });
 
   const back = (
     <Link to="/blog" className="inline-flex items-center gap-2 text-sm link-accent">

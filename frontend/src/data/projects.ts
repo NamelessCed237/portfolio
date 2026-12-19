@@ -40,8 +40,8 @@ export const projects: Project[] = [
       en: "Sending money to Africa, made simple.",
     },
     description: {
-      fr: "Transfergratis est une plateforme de transfert d'argent vers l'Afrique. J'ai participé à la conception et au développement de l'application — de l'interface aux API — avec une intégration Mobile Money pour des transactions rapides, fiables et traçables.",
-      en: "Transfergratis is a money-transfer platform for Africa. I helped design and build the application — from the UI to the APIs — with Mobile Money integration for fast, reliable and traceable transactions.",
+      fr: "Transfergratis sert à envoyer de l'argent vers l'Afrique. J'ai participé à la conception et au développement de l'application, de l'interface jusqu'aux API. Le Mobile Money est intégré directement : les transactions passent vite et chacune peut être suivie.",
+      en: "Transfergratis lets people send money to Africa. I helped design and build the app, from the interface down to the APIs. Mobile Money is built in, so transfers go through quickly and every one can be tracked.",
     },
     highlights: {
       fr: [
@@ -74,27 +74,27 @@ export const projects: Project[] = [
     category: { fr: "Portfolio · Personnel", en: "Portfolio · Personal" },
     role: { fr: "Conception & développement", en: "Design & development" },
     tagline: {
-      fr: "Mon portfolio de développeur Web3.",
-      en: "My Web3 developer portfolio.",
+      fr: "Mon portfolio de développeur.",
+      en: "My developer portfolio.",
     },
     description: {
-      fr: "Ce portfolio — une vitrine de mon univers de développeur Full-Stack & Blockchain. Construit avec React, TypeScript et Tailwind, animé avec Framer Motion et agrémenté d'une scène 3D temps réel en react-three-fiber.",
-      en: "This portfolio — a showcase of my world as a Full-Stack & Blockchain developer. Built with React, TypeScript and Tailwind, animated with Framer Motion and featuring a real-time 3D scene with react-three-fiber.",
+      fr: "Le site sur lequel vous êtes. Je l'ai construit avec React, TypeScript et Tailwind, les animations tournent sur Framer Motion et la scène 3D de l'accueil est rendue en temps réel avec react-three-fiber.",
+      en: "The site you're on. I built it with React, TypeScript and Tailwind; animations run on Framer Motion and the 3D scene on the home page renders in real time with react-three-fiber.",
     },
     highlights: {
       fr: [
         "Animations sur-mesure (Framer Motion)",
         "Scène 3D temps réel (react-three-fiber / three.js)",
-        "Dark & light mode soignés",
+        "Thème clair et sombre",
         "Bilingue FR / EN",
-        "Optimisé et découpé en chunks (lazy-loading)",
+        "Pages chargées à la demande (lazy-loading)",
       ],
       en: [
         "Custom animations (Framer Motion)",
         "Real-time 3D scene (react-three-fiber / three.js)",
-        "Polished dark & light mode",
+        "Light and dark theme",
         "Bilingual FR / EN",
-        "Optimized and code-split (lazy-loading)",
+        "Pages loaded on demand (lazy-loading)",
       ],
     },
   },
@@ -116,8 +116,8 @@ export const projects: Project[] = [
       en: "Automated P2P stablecoin management.",
     },
     description: {
-      fr: "Tulivu est une application de gestion P2P de USDT et USDC sur Ethereum et Tron. Elle intègre des modems pour automatiser la réception des confirmations et fluidifier le traitement des transactions crypto.",
-      en: "Tulivu is a P2P management app for USDT and USDC on Ethereum and Tron. It integrates modems to automate confirmation handling and streamline crypto transaction processing.",
+      fr: "Tulivu gère des échanges P2P d'USDT et d'USDC sur Ethereum et Tron. Des modems reliés à l'application reçoivent les confirmations automatiquement, ce qui évite de traiter chaque transaction à la main.",
+      en: "Tulivu handles P2P trades of USDT and USDC on Ethereum and Tron. Modems connected to the app pick up confirmations automatically, so nobody has to process each transaction by hand.",
     },
     highlights: {
       fr: [
