@@ -54,14 +54,21 @@ export class UploadsController {
     });
 
     // PUBLIC_API_URL explicitly, else Render's injected URL, else current request host.
-    let rawBase =
-      process.env.PUBLIC_API_URL?.trim() ||
-      process.env.RENDER_EXTERNAL_URL?.trim() ||
-      `${req.protocol}://${req.get('host')}`;
-    if (!/^https?:\/\//i.test(rawBase)) {
-      rawBase = `${req.protocol}://${rawBase}`;
-    }
-    const base = rawBase.replace(/\/+$/, '').replace(/\/api$/i, '');
+    // A configured value with an invalid host (e.g. "https://api.example" without TLD) is skipped.
+    const requestBase = `${req.protocol}://${req.get('host')}`;
+    const candidates = [process.env.PUBLIC_API_URL, process.env.RENDER_EXTERNAL_URL]
+      .map((v) => v?.trim())
+      .filter((v): v is string => !!v)
+      .map((v) => (/^https?:\/\//i.test(v) ? v : `${req.protocol}://${v}`))
+      .filter((v) => {
+        try {
+          const host = new URL(v).hostname;
+          return host === 'localhost' || host.includes('.');
+        } catch {
+          return false;
+        }
+      });
+    const base = (candidates[0] ?? requestBase).replace(/\/+$/, '').replace(/\/api$/i, '');
     return {
       url: `${base}/api/uploads/${saved.id}`,
       name: saved.filename,
