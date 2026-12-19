@@ -162,6 +162,7 @@ const ProjectDetail = () => {
         </div>
 
         {/* gallery */}
+        {project.gallery.length > 0 && (
         <div className="mt-14">
           <h2 className="mb-5 text-lg font-semibold">{lang === "fr" ? "Galerie" : "Gallery"}</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -180,6 +181,7 @@ const ProjectDetail = () => {
             ))}
           </div>
         </div>
+        )}
 
         {/* next project */}
         <Link
