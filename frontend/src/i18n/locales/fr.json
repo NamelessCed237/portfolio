@@ -10,7 +10,7 @@
       "greeting": "Salut, je suis",
       "name": "Bike Cedric",
       "title": "Développeur Full-Stack & Blockchain",
-      "subtitle": "Je conçois des applications web, mobiles et des solutions blockchain robustes, transferts d'argent, paiements USDT/USDC et intégrations Mobile Money.",
+      "subtitle": "Je développe des applications web, mobiles et blockchain : transferts d'argent, paiements en USDT/USDC, intégrations Mobile Money.",
       "cta": "Voir mes projets",
       "downloadCV": "Télécharger le CV"
     },
@@ -18,13 +18,18 @@
       "role": "Développeur Full-Stack & Blockchain",
       "available": "Disponible pour de nouveaux projets",
       "build": "Je construis",
-      "rotating": ["des dApps", "des smart contracts", "des apps mobiles", "des plateformes Web3"],
+      "rotating": [
+        "des dApps",
+        "des smart contracts",
+        "des apps mobiles",
+        "des plateformes Web3"
+      ],
       "scroll": "Défiler",
       "tagline": "Qui transforme le café en smart contracts.",
       "statement": {
-        "lead": "Je conçois des applications web, mobiles et blockchain qui aident les idées à passer à l'échelle",
-        "highlight": "et à inspirer confiance",
-        "body": "En combinant ingénierie, design et Web3, je transforme des idées en produits numériques fiables : transferts d'argent, paiements USDT/USDC et intégrations Mobile Money. Un travail rapide, robuste et pensé pour un usage réel."
+        "lead": "Je construis des applications web, mobiles et blockchain qui tiennent la charge",
+        "highlight": "et auxquelles on peut se fier",
+        "body": "Mon terrain, c'est l'argent qui circule : transferts, paiements en USDT/USDC, Mobile Money. Je m'occupe du code, de l'interface et de la mise en ligne. Le but est simple : un produit que des gens utilisent pour de vrai, sans mauvaise surprise."
       },
       "stats": {
         "projects": "Projets réalisés",
@@ -32,24 +37,24 @@
         "tech": "Technologies maîtrisées"
       },
       "works": {
-        "title": "Travaux choisis",
+        "title": "Quelques projets",
         "cta": "Voir les projets",
         "viewAll": "Tout voir sur GitHub"
       },
       "why": {
         "title": "Ce que je fais",
-        "body": "Du front au déploiement, je couvre toute la chaîne de valeur d'un produit numérique, conçu pour durer."
+        "body": "De l'interface jusqu'au serveur en production, je prends en charge tout le produit. Et je le construis pour qu'il soit encore maintenable dans deux ans."
       },
       "cta": {
         "title": "Travaillons ensemble",
-        "body": "Un projet web, mobile ou blockchain en tête ? Parlons-en et donnons-lui vie.",
+        "body": "Vous avez un projet web, mobile ou blockchain ? Écrivez-moi, on en discute.",
         "button": "Démarrer un projet"
       }
     },
     "about": {
-      "title": "À Propos de Moi",
-      "description": "Développeur Full-Stack basé à Bafoussam, au Cameroun, spécialisé dans les applications web, mobiles et les solutions blockchain. Je construis des produits utiles, robustes et prêts pour un usage réel, des transferts d'argent aux paiements en stablecoins (USDT/USDC).",
-      "highlight": "Mon approche : une architecture propre, des intégrations fiables (Mobile Money, blockchain) et une livraison jusqu'en production.",
+      "title": "À propos",
+      "description": "Je suis développeur Full-Stack à Bafoussam, au Cameroun. Je travaille sur des applications web, mobiles et blockchain, surtout dans le paiement : transferts d'argent, Mobile Money, stablecoins (USDT/USDC).",
+      "highlight": "Ma façon de faire : une architecture propre, des intégrations qui ne lâchent pas et un projet livré jusqu'en production.",
       "stats": {
         "experience": "Années d'expérience",
         "projects": "Projets réalisés",
@@ -57,8 +62,8 @@
       }
     },
     "skills": {
-      "title": "Compétences & Expertise",
-      "subtitle": "Les technologies avec lesquelles je travaille",
+      "title": "Compétences",
+      "subtitle": "Les outils que j'utilise au quotidien",
       "categories": {
         "frontend": "Frontend",
         "backend": "Backend",
@@ -70,88 +75,88 @@
     },
     "services": {
       "title": "Services",
-      "subtitle": "Ce que je peux faire pour vous",
+      "subtitle": "Ce que je peux prendre en charge pour vous",
       "list": {
         "web": {
           "title": "Développement Web",
-          "description": "Applications web responsive et performantes avec React, Next.js et TypeScript"
+          "description": "Applications web rapides et responsive en React, Next.js et TypeScript"
         },
         "mobile": {
           "title": "Développement Mobile",
-          "description": "Applications mobiles multiplateformes avec React Native"
+          "description": "Une seule base de code pour Android et iOS, avec React Native"
         },
         "backend": {
           "title": "API & Backend",
-          "description": "Conception et implémentation d'APIs RESTful avec NestJS et Laravel"
+          "description": "APIs REST conçues et développées avec NestJS ou Laravel"
         },
         "web3": {
           "title": "Blockchain & Web3",
-          "description": "Paiements USDT/USDC (ETH, Tron), smart contracts et intégrations décentralisées"
+          "description": "Paiements USDT/USDC sur Ethereum et Tron, smart contracts, intégrations Web3"
         },
         "integrations": {
           "title": "Intégrations & Paiements",
-          "description": "Mobile Money (MTN, Orange), passerelles de paiement et APIs tierces"
+          "description": "Mobile Money (MTN, Orange), passerelles de paiement, APIs tierces"
         },
         "architecture": {
           "title": "Architecture & Déploiement",
-          "description": "Code maintenable, mise en production (VPS, Docker, Nginx) et suivi"
+          "description": "Un code qu'on peut faire évoluer, une mise en production sur VPS avec Docker et Nginx, puis le suivi"
         }
       }
     },
     "projects": {
-      "title": "Projets en Vedette",
-      "subtitle": "Une sélection de mes réalisations",
+      "title": "Projets",
+      "subtitle": "Ce sur quoi j'ai travaillé récemment",
       "viewProject": "Voir le projet",
       "list": {
         "transfergratis": {
           "title": "Transfergratis",
-          "description": "Plateforme de transfert d'argent vers l'Afrique, avec intégration Mobile Money et une expérience simple et rapide."
+          "description": "Une plateforme pour envoyer de l'argent vers l'Afrique, branchée sur le Mobile Money. Rapide et simple à utiliser."
         },
         "portfolio": {
           "title": "BikeCedric.dev",
-          "description": "Ce portfolio, vitrine de mes compétences, projets et de mon univers de développeur Full-Stack & Blockchain."
+          "description": "Le site que vous êtes en train de lire. J'y montre mes projets et ma façon de travailler."
         },
         "tulivu": {
           "title": "Tulivu",
-          "description": "Application de gestion P2P de USDT et USDC (Ethereum & Tron) avec intégration de modems pour l'automatisation des transactions."
+          "description": "Une application de gestion P2P d'USDT et d'USDC (Ethereum et Tron). Des modems reliés à l'app automatisent le traitement des transactions."
         }
       }
     },
     "experience": {
       "title": "Expérience",
-      "subtitle": "Mon parcours professionnel",
+      "subtitle": "Où j'ai travaillé",
       "timeline": {
         "lazer": {
           "title": "Développeur Full-Stack",
           "company": "Lazer SARL",
           "period": "Déc. 2023 - Présent",
           "location": "Bafoussam, Cameroun",
-          "description": "Conception et développement d'applications web et mobiles complètes : front, back, intégrations de paiement et déploiement en production."
+          "description": "Je conçois et développe des applications web et mobiles de A à Z : interface, backend, intégration des paiements et mise en production."
         },
         "hackathon": {
           "title": "Hackathon Blockchain BAM",
           "company": "Blockchain Africa Movement",
           "period": "Mai 2025",
           "location": "Cameroun",
-          "description": "Participation au hackathon blockchain BAM : conception d'une solution décentralisée en équipe, sous contrainte de temps."
+          "description": "Hackathon blockchain du BAM. En équipe et avec un temps limité, nous avons conçu une solution décentralisée."
         }
       }
     },
     "formation": {
       "title": "Formation",
-      "subtitle": "Mon parcours académique",
+      "subtitle": "Mes études",
       "list": {
         "licence": {
           "title": "Licence en Informatique",
           "school": "Université",
           "period": "2023",
-          "description": "Diplôme de licence en informatique, développement logiciel, algorithmique et bases de données."
+          "description": "Licence en informatique : développement logiciel, algorithmique, bases de données."
         },
         "gce": {
           "title": "GCE Advanced Level, Science",
           "school": "GCE Board",
           "period": "2019",
-          "description": "Baccalauréat scientifique (GCE A Level, série Science)."
+          "description": "Équivalent du baccalauréat scientifique (GCE A Level, série Science)."
         }
       }
     },
@@ -159,100 +164,100 @@
       "intro": {
         "eyebrow": "À propos",
         "title": "Qui suis-je",
-        "lead": "Développeur Full-Stack & Blockchain basé à Bafoussam, au Cameroun.",
-        "p1": "Je conçois et développe des applications web, mobiles et des solutions blockchain de bout en bout. J'aime transformer des besoins concrets en produits fiables : transferts d'argent, paiements en stablecoins (USDT/USDC), intégrations Mobile Money et outils métier.",
-        "p2": "Chez Lazer SARL, je travaille comme développeur Full-Stack depuis décembre 2023, où je livre des applications complètes, du front au déploiement. Curieux et rigoureux, je vise toujours un code propre, maintenable et prêt pour la production."
+        "lead": "Développeur Full-Stack et blockchain, basé à Bafoussam, au Cameroun.",
+        "p1": "Je développe des applications web, mobiles et blockchain, de la première maquette à la mise en ligne. Ce qui me plaît, c'est de partir d'un besoin concret et d'en faire un outil fiable : transferts d'argent, paiements en stablecoins (USDT/USDC), intégrations Mobile Money, outils métier.",
+        "p2": "Depuis décembre 2023, je suis développeur Full-Stack chez Lazer SARL. J'y livre des applications complètes, de l'interface au déploiement. Je tiens à un code propre, que quelqu'un d'autre pourra reprendre sans peine."
       },
       "strengths": {
         "title": "Ce que je fais bien",
-        "subtitle": "Mes domaines de prédilection",
+        "subtitle": "Là où je suis le plus à l'aise",
         "list": {
           "fullstack": {
             "title": "Développement Full-Stack",
-            "description": "Applications complètes avec React/TypeScript côté front et NestJS/Laravel côté back."
+            "description": "React et TypeScript côté interface, NestJS ou Laravel côté serveur."
           },
           "mobile": {
             "title": "Applications mobiles",
-            "description": "Apps multiplateformes performantes avec React Native."
+            "description": "Des apps Android et iOS en React Native, qui restent fluides."
           },
           "blockchain": {
             "title": "Blockchain & paiements crypto",
-            "description": "Paiements USDT/USDC sur Ethereum & Tron, gestion P2P et intégrations Web3."
+            "description": "Paiements USDT/USDC sur Ethereum et Tron, gestion P2P, intégrations Web3."
           },
           "integrations": {
             "title": "Intégrations & Mobile Money",
-            "description": "MTN MoMo, Orange Money, passerelles de paiement et APIs tierces."
+            "description": "MTN MoMo, Orange Money, passerelles de paiement, APIs tierces."
           },
           "architecture": {
             "title": "Architecture propre",
-            "description": "Code structuré, évolutif et facile à maintenir dans le temps."
+            "description": "Un code organisé, qu'on peut faire grandir sans tout casser."
           },
           "deployment": {
             "title": "Déploiement en production",
-            "description": "Mise en ligne complète : VPS, Docker, Nginx, domaine et HTTPS."
+            "description": "Je m'occupe de la mise en ligne : VPS, Docker, Nginx, nom de domaine et HTTPS."
           }
         }
       },
       "process": {
         "title": "Comment je travaille",
-        "subtitle": "Une méthode simple, claire et transparente",
+        "subtitle": "Cinq étapes, sans zone d'ombre",
         "steps": {
           "s1": {
             "title": "Écoute & cadrage",
-            "description": "Je commence par comprendre votre besoin réel et vos objectifs avant d'écrire la moindre ligne de code."
+            "description": "Avant d'écrire du code, je prends le temps de comprendre ce dont vous avez besoin et ce que vous voulez obtenir."
           },
           "s2": {
             "title": "Conception",
-            "description": "Je définis une architecture claire et évolutive, adaptée au budget et aux contraintes."
+            "description": "Je choisis une architecture claire, qui pourra grandir, en tenant compte de votre budget et de vos contraintes."
           },
           "s3": {
             "title": "Développement itératif",
-            "description": "Je livre par petites étapes, avec des démos régulières pour rester alignés."
+            "description": "J'avance par petites étapes et je vous montre régulièrement où on en est."
           },
           "s4": {
             "title": "Tests & qualité",
-            "description": "Je m'assure que le code est fiable, maintenable et bien documenté."
+            "description": "Je teste, je documente et je vérifie que le code pourra être maintenu."
           },
           "s5": {
             "title": "Déploiement & suivi",
-            "description": "Je mets en production et j'assure un suivi pour que tout fonctionne durablement."
+            "description": "Je mets l'application en production et je reste disponible ensuite pour la suivre."
           }
         }
       },
       "faq": {
         "title": "Questions fréquentes",
-        "subtitle": "Les réponses aux questions que l'on me pose le plus",
+        "subtitle": "Ce qu'on me demande le plus souvent",
         "items": {
           "q1": {
             "question": "Travaillez-vous avec des clients hors du Cameroun ?",
-            "answer": "Oui, absolument. Je collabore à distance avec des clients partout dans le monde. Grâce à une communication claire, des points réguliers et une gestion de projet transparente (Git, démos, documentation), la distance n'est jamais un obstacle. Je m'adapte aux fuseaux horaires et je livre un travail structuré, suivi et fiable."
+            "answer": "Oui. Je travaille à distance avec des clients d'autres pays. On fait des points réguliers, vous suivez l'avancement sur Git et lors des démos, et tout est documenté. Je m'adapte aussi à votre fuseau horaire."
           },
           "q2": {
             "question": "Pouvez-vous faire des intégrations (Mobile Money et autres apps) ?",
-            "answer": "Oui. J'intègre les API Mobile Money (MTN MoMo, Orange Money), les passerelles de paiement, les stablecoins (USDT/USDC sur Ethereum et Tron) ainsi que des services tiers (CRM, Notion, APIs REST). Je gère aussi bien la partie front que la partie back de ces intégrations."
+            "answer": "Oui. J'intègre les API Mobile Money (MTN MoMo, Orange Money), des passerelles de paiement, les stablecoins (USDT/USDC sur Ethereum et Tron) et d'autres services comme un CRM, Notion ou n'importe quelle API REST. Je gère le côté interface comme le côté serveur."
           },
           "q3": {
             "question": "Pouvez-vous reprendre un projet déjà commencé ?",
-            "answer": "Oui. Je peux reprendre une base de code existante. J'analyse d'abord l'architecture et la dette technique, puis je stabilise, documente et fais évoluer le projet proprement, sans tout réécrire inutilement."
+            "answer": "Oui. Je commence par lire le code existant pour comprendre l'architecture et repérer la dette technique. Ensuite je stabilise, je documente et je fais évoluer le projet. Pas besoin de tout réécrire."
           },
           "q4": {
             "question": "Livrez-vous aussi le déploiement ?",
-            "answer": "Oui. Je livre jusqu'en production : configuration serveur (VPS, Docker, Nginx), CI/CD, nom de domaine, HTTPS et supervision. Vous recevez une application en ligne et opérationnelle, pas seulement du code."
+            "answer": "Oui, je vais jusqu'à la production : configuration du serveur (VPS, Docker, Nginx), CI/CD, nom de domaine, HTTPS et supervision. Vous récupérez une application en ligne qui tourne, pas une archive de code."
           }
         }
       }
     },
     "contact": {
-      "title": "Contactez-Moi",
-      "subtitle": "Travaillons ensemble sur votre projet",
+      "title": "Me contacter",
+      "subtitle": "Parlez-moi de votre projet",
       "form": {
         "name": "Votre nom",
         "email": "Votre email",
         "message": "Votre message",
         "send": "Envoyer le message",
         "sending": "Envoi en cours...",
-        "success": "Message envoyé avec succès !",
-        "error": "Échec de l'envoi. Veuillez réessayer."
+        "success": "Message envoyé, je vous réponds rapidement.",
+        "error": "L'envoi a échoué. Vous pouvez réessayer ?"
       },
       "info": {
         "location": "Localisation",
@@ -261,8 +266,38 @@
       }
     },
     "footer": {
-      "tagline": "Développeur Full-Stack & Blockchain, Bafoussam, Cameroun",
-      "copyright": "© 2025 Bike Cedric. Tous droits réservés.",
+      "tagline": "Développeur Full-Stack et blockchain à Bafoussam, Cameroun",
+      "copyright": "© 2026 Bike Cedric. Tous droits réservés.",
       "built": "Créé avec React & TypeScript"
+    },
+    "seo": {
+      "home": {
+        "title": "Bike Cedric | Développeur Full-Stack & Blockchain au Cameroun",
+        "description": "Développeur Full-Stack et blockchain à Bafoussam (Cameroun). Applications web et mobiles, paiements USDT/USDC, intégrations Mobile Money MTN et Orange. Disponible pour vos projets."
+      },
+      "about": {
+        "title": "À propos de Bike Cedric, développeur Full-Stack",
+        "description": "Parcours, méthode de travail et compétences de Bike Cedric, développeur Full-Stack et blockchain chez Lazer SARL à Bafoussam, Cameroun."
+      },
+      "projects": {
+        "title": "Projets : FinTech, Web3 et applications web",
+        "description": "Les projets de Bike Cedric : Transfergratis (transfert d'argent vers l'Afrique), Tulivu (gestion P2P USDT/USDC) et d'autres applications web et mobiles."
+      },
+      "services": {
+        "title": "Services : développement web, mobile, API et blockchain",
+        "description": "Développement web React/Next.js, apps mobiles React Native, APIs NestJS/Laravel, paiements crypto USDT/USDC, intégration Mobile Money et mise en production."
+      },
+      "contact": {
+        "title": "Contact : parlons de votre projet",
+        "description": "Contactez Bike Cedric pour un projet web, mobile ou blockchain. Réponse rapide, travail à distance possible partout dans le monde."
+      },
+      "blog": {
+        "title": "Blog : notes de développement web et Web3",
+        "description": "Articles de Bike Cedric sur le développement web, mobile, la blockchain et les paiements Mobile Money."
+      },
+      "notFound": {
+        "title": "Page introuvable",
+        "description": "Cette page n'existe pas ou a été déplacée."
+      }
     }
   }

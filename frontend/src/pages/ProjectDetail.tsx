@@ -8,6 +8,7 @@ import { SplitText } from "@/components/anim/SplitText";
 import { projects as staticProjects } from "@/data/projects";
 import { resolveMediaUrl } from "@/lib/api";
 import { useApiData } from "@/lib/useApiData";
+import { SITE_URL, breadcrumb, clip, useSeo } from "@/lib/seo";
 
 const ProjectDetail = () => {
   const { slug = "" } = useParams();
@@ -15,6 +16,38 @@ const ProjectDetail = () => {
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
   const projects = useApiData("/projects", staticProjects);
   const project = projects.find((p) => p.slug === slug);
+  const cover = project?.cover ? resolveMediaUrl(project.cover) : undefined;
+
+  useSeo({
+    title: project ? `${project.title} : ${project.tagline[lang]}` : t("nav.projects"),
+    description: project ? clip(project.description[lang]) : t("seo.projects.description"),
+    path: `/projects/${slug}`,
+    image: cover,
+    lang,
+    jsonLd: project
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.title,
+            headline: project.tagline[lang],
+            description: project.description[lang],
+            dateCreated: project.year,
+            image: cover,
+            url: `${SITE_URL}/projects/${project.slug}`,
+            ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+            keywords: project.stack.join(", "),
+            inLanguage: lang,
+            author: { "@id": `${SITE_URL}/#person` },
+          },
+          breadcrumb([
+            { name: t("nav.home"), path: "/" },
+            { name: t("nav.projects"), path: "/projects" },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]),
+        ]
+      : undefined,
+  });
 
   if (!project) {
     return (

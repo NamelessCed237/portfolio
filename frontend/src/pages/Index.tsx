@@ -1,3 +1,4 @@
+import { PageSeo } from "@/components/PageSeo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/anim/ScrollProgress";
@@ -12,6 +13,7 @@ import { Contact } from "@/components/sections/Contact";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <PageSeo page="home" path="/" />
       <ScrollProgress />
       <Navbar />
       <main>

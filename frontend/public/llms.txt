@@ -1,0 +1,29 @@
+# Bike Cedric
+
+> Développeur Full-Stack et blockchain basé à Bafoussam, au Cameroun. Je développe des applications web, mobiles et blockchain, surtout autour du paiement : transferts d'argent, Mobile Money (MTN MoMo, Orange Money) et stablecoins (USDT/USDC sur Ethereum et Tron). Je travaille à distance avec des clients d'autres pays, en français et en anglais.
+
+Depuis décembre 2023, je suis développeur Full-Stack chez Lazer SARL. Licence en informatique (2023). Participation au hackathon blockchain du Blockchain Africa Movement (mai 2025).
+
+## Services
+
+- [Services](https://bncstack.com/services): développement web (React, Next.js, TypeScript), apps mobiles (React Native), APIs (NestJS, Laravel), paiements USDT/USDC, intégration Mobile Money, déploiement (VPS, Docker, Nginx, HTTPS)
+
+## Projets
+
+- [Transfergratis](https://bncstack.com/projects/transfergratis): plateforme pour envoyer de l'argent vers l'Afrique, intégrée au Mobile Money (React, NestJS, PostgreSQL)
+- [Tulivu](https://bncstack.com/projects/tulivu): gestion P2P d'USDT et d'USDC sur Ethereum et Tron, avec des modems qui automatisent les confirmations
+- [BikeCedric.dev](https://bncstack.com/projects/bikecedric-dev): ce portfolio (React, TypeScript, Tailwind, Framer Motion, Three.js)
+
+## Pages
+
+- [À propos](https://bncstack.com/about): parcours, méthode de travail, FAQ
+- [Projets](https://bncstack.com/projects): liste complète des projets
+- [Blog](https://bncstack.com/blog): articles sur le développement web, mobile et Web3
+- [Contact](https://bncstack.com/contact): formulaire de contact pour un projet
+
+## Questions fréquentes
+
+- Travail avec des clients hors du Cameroun : oui, à distance, avec des points réguliers et un suivi sur Git.
+- Intégrations : MTN MoMo, Orange Money, passerelles de paiement, USDT/USDC, CRM, Notion, APIs REST.
+- Reprise d'un projet existant : oui, après analyse du code et de la dette technique.
+- Déploiement : oui, jusqu'en production (serveur, CI/CD, domaine, HTTPS, supervision).
