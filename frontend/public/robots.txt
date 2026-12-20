@@ -21,4 +21,4 @@ User-agent: MistralAI-User
 Allow: /
 Disallow: /admin
 
-Sitemap: https://bncstack.com/sitemap.xml
+Sitemap: https://www.bncstack.com/sitemap.xml

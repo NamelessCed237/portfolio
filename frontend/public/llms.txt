@@ -6,21 +6,21 @@ Depuis décembre 2023, je suis développeur Full-Stack chez Lazer SARL. Licence 
 
 ## Services
 
-- [Services](https://bncstack.com/services): développement web (React, Next.js, TypeScript), apps mobiles (React Native), APIs (NestJS, Laravel), paiements USDT/USDC, intégration Mobile Money, déploiement (VPS, Docker, Nginx, HTTPS)
+- [Services](https://www.bncstack.com/services): développement web (React, Next.js, TypeScript), apps mobiles (React Native), APIs (NestJS, Laravel), paiements USDT/USDC, intégration Mobile Money, déploiement (VPS, Docker, Nginx, HTTPS)
 
 ## Projets
 
-- [Coinnective Pay](https://bncstack.com/projects/coinnective-pay): encaisser en USDT (Tron TRC20) et recevoir des FCFA sur MTN ou Orange Money. Liens de paiement avec QR code, taux verrouillé à la détection, grand livre en partie double, API REST et webhooks signés. Site : https://coinnective-pay.bncstack.com
-- [Transfergratis](https://bncstack.com/projects/transfergratis): plateforme pour envoyer de l'argent vers l'Afrique, intégrée au Mobile Money (React, NestJS, PostgreSQL)
-- [Tulivu](https://bncstack.com/projects/tulivu): gestion P2P d'USDT et d'USDC sur Ethereum et Tron, avec des modems qui automatisent les confirmations
-- [BikeCedric.dev](https://bncstack.com/projects/bikecedric-dev): ce portfolio (React, TypeScript, Tailwind, Framer Motion, Three.js)
+- [Coinnective Pay](https://www.bncstack.com/projects/coinnective-pay): encaisser en USDT (Tron TRC20) et recevoir des FCFA sur MTN ou Orange Money. Liens de paiement avec QR code, taux verrouillé à la détection, grand livre en partie double, API REST et webhooks signés. Site : https://coinnective-pay.bncstack.com
+- [Transfergratis](https://www.bncstack.com/projects/transfergratis): plateforme pour envoyer de l'argent vers l'Afrique, intégrée au Mobile Money (React, NestJS, PostgreSQL)
+- [Tulivu](https://www.bncstack.com/projects/tulivu): gestion P2P d'USDT et d'USDC sur Ethereum et Tron, avec des modems qui automatisent les confirmations
+- [bncstack.com](https://www.bncstack.com/projects/bncstack): ce portfolio (React, TypeScript, Tailwind, Framer Motion, Three.js)
 
 ## Pages
 
-- [À propos](https://bncstack.com/about): parcours, méthode de travail, FAQ
-- [Projets](https://bncstack.com/projects): liste complète des projets
-- [Blog](https://bncstack.com/blog): articles sur le développement web, mobile et Web3
-- [Contact](https://bncstack.com/contact): formulaire de contact pour un projet
+- [À propos](https://www.bncstack.com/about): parcours, méthode de travail, FAQ
+- [Projets](https://www.bncstack.com/projects): liste complète des projets
+- [Blog](https://www.bncstack.com/blog): articles sur le développement web, mobile et Web3
+- [Contact](https://www.bncstack.com/contact): formulaire de contact pour un projet
 
 ## Questions fréquentes
 

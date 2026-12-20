@@ -44,6 +44,7 @@ const BlogPost = () => {
     image: cover,
     type: "article",
     noindex: state === "error",
+    skip: state === "loading",
     lang,
     jsonLd: post
       ? [

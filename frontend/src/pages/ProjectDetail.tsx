@@ -22,6 +22,8 @@ const ProjectDetail = () => {
     title: project ? `${project.title} : ${project.tagline[lang]}` : t("nav.projects"),
     description: project ? clip(project.description[lang]) : t("seo.projects.description"),
     path: `/projects/${slug}`,
+    skip: !project && !loaded,
+    noindex: !project && loaded,
     image: cover,
     lang,
     jsonLd: project
