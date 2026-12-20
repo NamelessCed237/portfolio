@@ -10,6 +10,7 @@ Depuis décembre 2023, je suis développeur Full-Stack chez Lazer SARL. Licence 
 
 ## Projets
 
+- [Coinnective Pay](https://bncstack.com/projects/coinnective-pay): encaisser en USDT (Tron TRC20) et recevoir des FCFA sur MTN ou Orange Money. Liens de paiement avec QR code, taux verrouillé à la détection, grand livre en partie double, API REST et webhooks signés. Site : https://coinnective-pay.bncstack.com
 - [Transfergratis](https://bncstack.com/projects/transfergratis): plateforme pour envoyer de l'argent vers l'Afrique, intégrée au Mobile Money (React, NestJS, PostgreSQL)
 - [Tulivu](https://bncstack.com/projects/tulivu): gestion P2P d'USDT et d'USDC sur Ethereum et Tron, avec des modems qui automatisent les confirmations
 - [BikeCedric.dev](https://bncstack.com/projects/bikecedric-dev): ce portfolio (React, TypeScript, Tailwind, Framer Motion, Three.js)

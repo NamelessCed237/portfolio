@@ -4,13 +4,14 @@ import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SplitText } from "@/components/anim/SplitText";
-import { projects as staticProjects } from "@/data/projects";
+import type { Project } from "@/data/projects";
+import { resolveMediaUrl } from "@/lib/api";
 import { useApiData } from "@/lib/useApiData";
 
 export const Projects = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
-  const projects = useApiData("/projects", staticProjects);
+  const projects = useApiData<Project[]>("/projects", []);
   const [active, setActive] = useState<number | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -52,7 +53,7 @@ export const Projects = () => {
                 {projects.map((p, i) => (
                   <img
                     key={p.slug}
-                    src={p.cover}
+                    src={resolveMediaUrl(p.cover)}
                     alt=""
                     className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`}
                   />
@@ -79,7 +80,7 @@ export const Projects = () => {
                   </h3>
 
                   <img
-                    src={p.cover}
+                    src={resolveMediaUrl(p.cover)}
                     alt=""
                     loading="lazy"
                     className="col-span-2 h-12 w-16 rounded-md object-cover md:hidden"

@@ -29,11 +29,6 @@ const LOGO: Record<string, { Icon: Icon; color?: string }> = {
   Docker: { Icon: SiDocker, color: "#2496ED" },
 };
 
-const FALLBACK = [
-  "React", "TypeScript", "Next.js", "NestJS", "Laravel", "Tailwind",
-  "Solidity", "Web3.js", "USDT/USDC", "Tron", "PostgreSQL", "MySQL", "Docker",
-].map((name) => ({ name }));
-
 interface ApiSkill { name: string }
 
 const Pill = ({ name }: { name: string }) => {
@@ -49,7 +44,7 @@ const Pill = ({ name }: { name: string }) => {
 
 export const Skills = () => {
   const { t } = useTranslation();
-  const skills = useApiData<ApiSkill[]>("/skills", FALLBACK);
+  const skills = useApiData<ApiSkill[]>("/skills", []);
   const mid = Math.ceil(skills.length / 2);
   const rowA = skills.slice(0, mid);
   const rowB = skills.slice(mid);

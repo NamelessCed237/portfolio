@@ -2,15 +2,27 @@ import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Counter } from "@/components/Counter";
 import { SplitText } from "@/components/anim/SplitText";
+import { useApiData } from "@/lib/useApiData";
 
 export const About = () => {
   const { t } = useTranslation();
+  const experience = useApiData<{ kind: string; period: string }[]>("/experience", []);
+  const projects = useApiData<unknown[]>("/projects", []);
+  const skills = useApiData<unknown[]>("/skills", []);
 
+  // Years since the earliest work period, e.g. "Déc. 2023 - Présent" → 2023.
+  const startYears = experience
+    .filter((e) => e.kind === "work")
+    .map((e) => Number(e.period.match(/\b(19|20)\d{2}\b/)?.[0]))
+    .filter((y) => y > 0);
+  const years = startYears.length ? new Date().getFullYear() - Math.min(...startYears) : 0;
+
+  // Only real figures from the admin: a stat with no data is not shown.
   const stats = [
-    { to: 3, suffix: "+", label: t("home.stats.years") },
-    { to: 10, suffix: "+", label: t("home.stats.projects") },
-    { to: 15, suffix: "+", label: t("home.stats.tech") },
-  ];
+    { to: years, suffix: "+", label: t("home.stats.years") },
+    { to: projects.length, suffix: "", label: t("home.stats.projects") },
+    { to: skills.length, suffix: "", label: t("home.stats.tech") },
+  ].filter((s) => s.to > 0);
 
   return (
     <section id="about" className="section">

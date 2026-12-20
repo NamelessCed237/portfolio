@@ -4,6 +4,43 @@ const prisma = new PrismaClient();
 
 const projects = [
   {
+    slug: 'coinnective-pay',
+    title: 'Coinnective Pay',
+    year: '2026',
+    liveUrl: 'https://coinnective-pay.bncstack.com',
+    githubUrl: null,
+    stack: ['Next.js', 'TypeScript', 'USDT (TRC20)', 'Tron', 'Mobile Money', 'API REST', 'Webhooks'],
+    cover: 'https://coinnective-pay.bncstack.com/opengraph-image',
+    gallery: [],
+    category: { fr: 'FinTech · Paiements crypto', en: 'FinTech · Crypto payments' },
+    role: { fr: 'Développeur Full-Stack & Blockchain', en: 'Full-Stack & Blockchain Developer' },
+    tagline: { fr: 'Encaisser en USDT, recevoir en FCFA sur Mobile Money.', en: 'Get paid in USDT, receive FCFA on Mobile Money.' },
+    description: {
+      fr: 'Coinnective Pay permet à un marchand de se faire payer en USDT et de recevoir des FCFA sur MTN ou Orange Money. Le marchand crée un lien de paiement, le client scanne le QR code et envoie ses USDT sur Tron (TRC20). La plateforme surveille la chaîne, vérifie le réseau, le montant et les confirmations, puis lance la conversion au taux retenu au moment de la détection. Chaque mouvement est inscrit dans un grand livre en partie double, consultable et exportable. Le service vise les freelances payés par des clients étrangers, les e-commerçants et les PME.',
+      en: 'Coinnective Pay lets a merchant get paid in USDT and receive FCFA on MTN or Orange Money. The merchant creates a payment link, the customer scans the QR code and sends USDT on Tron (TRC20). The platform watches the chain, checks the network, amount and confirmations, then triggers the conversion at the rate locked when the payment was detected. Every movement is recorded in a double-entry ledger that can be browsed and exported. It\'s built for freelancers paid by foreign clients, online shops and small businesses.',
+    },
+    highlights: {
+      fr: [
+        'Lien de paiement et adresse de dépôt dédiée par transaction, avec QR code',
+        'Détection du mauvais réseau et tolérance de montant de ±1 %',
+        'Taux verrouillé à la détection, versement MTN / Orange Money',
+        'Grand livre en partie double, exportable',
+        'API REST, clés à portée limitée et webhooks signés HMAC-SHA256',
+        'Multi-tenant avec rôles, permissions, plans et journal d\'audit',
+      ],
+      en: [
+        'Payment link and dedicated deposit address per transaction, with QR code',
+        'Wrong-network detection and ±1% amount tolerance',
+        'Rate locked at detection, payout to MTN / Orange Money',
+        'Exportable double-entry ledger',
+        'REST API, scoped keys and HMAC-SHA256 signed webhooks',
+        'Multi-tenant with roles, permissions, plans and audit log',
+      ],
+    },
+    order: 0,
+    published: true,
+  },
+  {
     slug: 'transfergratis',
     title: 'Transfergratis',
     year: '2024',
@@ -27,7 +64,7 @@ const projects = [
       fr: ['Intégration Mobile Money (MTN, Orange)', 'API REST sécurisée avec NestJS', 'Interface rapide en React', 'Suivi des transactions en temps réel'],
       en: ['Mobile Money integration (MTN, Orange)', 'Secure REST API with NestJS', 'Fast React interface', 'Real-time transaction tracking'],
     },
-    order: 0,
+    order: 1,
     published: true,
   },
   {
@@ -54,7 +91,7 @@ const projects = [
       fr: ['Animations sur-mesure (Framer Motion)', 'Scène 3D temps réel', 'Dark & light mode', 'Bilingue FR / EN'],
       en: ['Custom animations (Framer Motion)', 'Real-time 3D scene', 'Dark & light mode', 'Bilingual FR / EN'],
     },
-    order: 1,
+    order: 2,
     published: true,
   },
   {
@@ -81,7 +118,7 @@ const projects = [
       fr: ['Support USDT & USDC (Ethereum & Tron)', 'Automatisation via modems', 'Gestion P2P des transactions', 'Suivi et réconciliation'],
       en: ['USDT & USDC support (Ethereum & Tron)', 'Automation via modems', 'P2P transaction management', 'Payment tracking & reconciliation'],
     },
-    order: 2,
+    order: 3,
     published: true,
   },
 ];

@@ -2,25 +2,20 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowDownRight, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { SplitText } from "@/components/anim/SplitText";
 import { RotatingText } from "@/components/anim/RotatingText";
 import { Magnetic } from "@/components/anim/Magnetic";
 import { Marquee } from "@/components/anim/Marquee";
 import { Hero3D } from "@/components/three/Hero3D";
-
-const socials = [
-  { icon: Github, href: "https://github.com", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-  { icon: Mail, href: "mailto:contact@bikecedric.dev", label: "Email" },
-];
+import { useSocials } from "@/lib/useSocials";
 
 const MARQUEE = ["WEB3", "BLOCKCHAIN", "DEFI", "FULL-STACK", "MOBILE", "SMART CONTRACTS"];
 
 export const Hero = () => {
   const { t } = useTranslation();
   const rotating = t("home.rotating", { returnObjects: true }) as string[];
+  const { socials } = useSocials();
 
   // Only mount the (heavy) 3D scene on desktop so mobile never loads three.js.
   const [is3D, setIs3D] = useState(false);
