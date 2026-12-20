@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Twitter, Mail, ArrowUp, FileDown } from "lucide-react";
+import { ArrowUp, FileDown } from "lucide-react";
 import { resolveMediaUrl } from "@/lib/api";
-import { useApiData } from "@/lib/useApiData";
+import { useSocials } from "@/lib/useSocials";
 
 export const Footer = () => {
   const { t } = useTranslation();
-  const settings = useApiData<Record<string, string>>("/settings", {});
+  const { settings, socials } = useSocials();
   const cvUrl = resolveMediaUrl(settings.cvUrl);
   const isManagedUpload = Boolean(cvUrl && cvUrl.includes("/api/uploads/"));
   const cvDownloadUrl = cvUrl
@@ -23,15 +23,8 @@ export const Footer = () => {
     { label: t("nav.contact"), href: "/#contact" },
   ];
 
-  const email = settings.email?.trim() || "contact@bikecedric.dev";
   const location = settings.location?.trim() || "Bafoussam, Cameroun";
 
-  const socials = [
-    { icon: Github, href: settings.githubUrl?.trim() || "https://github.com", label: "GitHub" },
-    { icon: Linkedin, href: settings.linkedinUrl?.trim() || "https://linkedin.com", label: "LinkedIn" },
-    { icon: Twitter, href: settings.twitterUrl?.trim() || "https://twitter.com", label: "Twitter" },
-    { icon: Mail, href: `mailto:${email}`, label: "Email" },
-  ];
 
   return (
     <footer className="border-t border-border">

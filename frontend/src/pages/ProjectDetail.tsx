@@ -5,16 +5,16 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Check, Calendar, User, Tag
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
-import { projects as staticProjects } from "@/data/projects";
+import type { Project } from "@/data/projects";
 import { resolveMediaUrl } from "@/lib/api";
-import { useApiData } from "@/lib/useApiData";
+import { useApiState } from "@/lib/useApiData";
 import { SITE_URL, breadcrumb, clip, useSeo } from "@/lib/seo";
 
 const ProjectDetail = () => {
   const { slug = "" } = useParams();
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
-  const projects = useApiData("/projects", staticProjects);
+  const { data: projects, loaded } = useApiState<Project[]>("/projects", []);
   const project = projects.find((p) => p.slug === slug);
   const cover = project?.cover ? resolveMediaUrl(project.cover) : undefined;
 
@@ -54,7 +54,11 @@ const ProjectDetail = () => {
       <div className="min-h-screen bg-background">
         <Navbar />
         <main className="container-px mx-auto flex min-h-[60vh] max-w-5xl flex-col items-center justify-center pt-28 text-center">
-          <p className="text-lg text-muted-foreground">{lang === "fr" ? "Chargement…" : "Loading…"}</p>
+          <p className="text-lg text-muted-foreground">
+            {loaded
+              ? lang === "fr" ? "Projet introuvable." : "Project not found."
+              : lang === "fr" ? "Chargement…" : "Loading…"}
+          </p>
           <Link to="/#projects" className="mt-4 inline-flex items-center gap-2 text-sm link-accent">
             <ArrowLeft className="h-4 w-4" /> {lang === "fr" ? "Tous les projets" : "All projects"}
           </Link>

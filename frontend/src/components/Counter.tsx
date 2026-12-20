@@ -14,7 +14,7 @@ interface CounterProps {
  */
 export const Counter = ({ to, suffix = "", duration = 1.6, className = "" }: CounterProps) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" });
   const [value, setValue] = useState(0);
 
   useEffect(() => {

@@ -2,29 +2,53 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 
 /**
- * Fetches `path` from the API and returns it, falling back to `fallback`
- * while loading, on error, or when the API returns an empty list.
- * This keeps the public site working even when the backend is offline.
+ * One request per path for the whole page: several sections read the same
+ * endpoint (settings, projects, skills...) without fetching it again.
+ * A failed request is dropped at once so the next mount retries.
  */
-export function useApiData<T>(path: string, fallback: T): T {
-  const [data, setData] = useState<T>(fallback);
+const cache = new Map<string, Promise<unknown>>();
+
+function load<T>(path: string): Promise<T> {
+  let p = cache.get(path) as Promise<T> | undefined;
+  if (!p) {
+    p = api.get<T>(path);
+    cache.set(path, p);
+    // Keep it briefly so edits made in the admin show up on the next visit.
+    p.then(
+      () => setTimeout(() => cache.delete(path), 30_000),
+      () => cache.delete(path),
+    );
+  }
+  return p;
+}
+
+/**
+ * Fetches `path` from the API. `initial` is only the empty value shown while
+ * loading or when the API is unreachable: the site never shows made-up data.
+ * `loaded` turns true once the request has settled (success or failure).
+ */
+export function useApiState<T>(path: string, initial: T): { data: T; loaded: boolean } {
+  const [state, setState] = useState<{ data: T; loaded: boolean }>({ data: initial, loaded: false });
 
   useEffect(() => {
     let active = true;
-    api
-      .get<T>(path)
+    load<T>(path)
       .then((d) => {
-        if (!active || d == null) return;
-        if (Array.isArray(d) && d.length === 0) return; // keep fallback
-        setData(d);
+        if (active) setState({ data: d ?? initial, loaded: true });
       })
       .catch(() => {
-        /* backend offline → keep fallback */
+        if (active) setState((s) => ({ ...s, loaded: true }));
       });
     return () => {
       active = false;
     };
+    // `initial` is a fresh literal on every render; only the path matters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
 
-  return data;
+  return state;
+}
+
+export function useApiData<T>(path: string, initial: T): T {
+  return useApiState(path, initial).data;
 }

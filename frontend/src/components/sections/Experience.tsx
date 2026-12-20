@@ -16,40 +16,10 @@ interface Item {
   tags: string[];
 }
 
-const WORK = [
-  { key: "lazer", tags: ["React", "React Native", "NestJS", "Laravel"] },
-  { key: "hackathon", tags: ["Blockchain", "Web3", "Smart Contracts"] },
-];
-const EDU = ["licence", "gce"];
-
 export const Experience = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
-  const tf = i18n.getFixedT("fr");
-  const te = i18n.getFixedT("en");
-
-  const fallback: Item[] = [
-    ...WORK.map((e) => ({
-      kind: "work",
-      title: { fr: tf(`experience.timeline.${e.key}.title`), en: te(`experience.timeline.${e.key}.title`) },
-      company: tf(`experience.timeline.${e.key}.company`),
-      location: tf(`experience.timeline.${e.key}.location`),
-      period: tf(`experience.timeline.${e.key}.period`),
-      description: { fr: tf(`experience.timeline.${e.key}.description`), en: te(`experience.timeline.${e.key}.description`) },
-      tags: e.tags,
-    })),
-    ...EDU.map((k) => ({
-      kind: "education",
-      title: { fr: tf(`formation.list.${k}.title`), en: te(`formation.list.${k}.title`) },
-      company: tf(`formation.list.${k}.school`),
-      location: null,
-      period: tf(`formation.list.${k}.period`),
-      description: { fr: tf(`formation.list.${k}.description`), en: te(`formation.list.${k}.description`) },
-      tags: [] as string[],
-    })),
-  ];
-
-  const items = useApiData<Item[]>("/experience", fallback);
+  const items = useApiData<Item[]>("/experience", []);
   const work = items.filter((i) => i.kind === "work");
   const education = items.filter((i) => i.kind === "education");
 

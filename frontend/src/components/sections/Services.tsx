@@ -1,17 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { SplitText } from "@/components/anim/SplitText";
+import { resolveMediaUrl } from "@/lib/api";
 import { useApiData } from "@/lib/useApiData";
-
-const KEYS = ["web", "mobile", "backend", "web3", "integrations", "architecture"];
-const IMAGES = [
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=640&h=440&fit=crop",
-  "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=640&h=440&fit=crop",
-  "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=640&h=440&fit=crop",
-  "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=640&h=440&fit=crop",
-  "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=640&h=440&fit=crop",
-  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=640&h=440&fit=crop",
-];
 
 interface Bi { fr: string; en: string }
 interface Service { id?: string; title: Bi; description: Bi; image?: string | null }
@@ -19,18 +10,7 @@ interface Service { id?: string; title: Bi; description: Bi; image?: string | nu
 export const Services = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
-  const tf = i18n.getFixedT("fr");
-  const te = i18n.getFixedT("en");
-
-  // Fallback built from the current translations (no duplication).
-  const fallback: Service[] = KEYS.map((key, i) => ({
-    id: key,
-    image: IMAGES[i],
-    title: { fr: tf(`services.list.${key}.title`), en: te(`services.list.${key}.title`) },
-    description: { fr: tf(`services.list.${key}.description`), en: te(`services.list.${key}.description`) },
-  }));
-
-  const services = useApiData<Service[]>("/services", fallback);
+  const services = useApiData<Service[]>("/services", []);
 
   return (
     <section id="services" className="section bg-secondary/30">
@@ -58,7 +38,7 @@ export const Services = () => {
               {s.image && (
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
-                    src={s.image}
+                    src={resolveMediaUrl(s.image)}
                     alt={s.title[lang]}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
