@@ -37,11 +37,13 @@ const BlogPost = () => {
   }, [slug]);
 
   const cover = post?.cover ? resolveMediaUrl(post.cover) : undefined;
+  // Share image generated at build time (title, summary, photo), like the prerendered page.
+  const shareImage = `${SITE_URL}/og/blog/${slug}.png`;
   useSeo({
     title: post ? post.title[lang] : "Blog",
     description: post ? clip(post.excerpt[lang]) : lang === "fr" ? "Article du blog de Bike Cedric." : "Article from Bike Cedric's blog.",
     path: `/blog/${slug}`,
-    image: cover,
+    image: shareImage,
     type: "article",
     noindex: state === "error",
     skip: state === "loading",

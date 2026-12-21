@@ -3,7 +3,7 @@ import { useEffect } from "react";
 /** Public origin of the site. Override with VITE_SITE_URL if the domain changes. */
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://www.bncstack.com").replace(/\/+$/, "");
 export const SITE_NAME = "Bike Cedric";
-export const DEFAULT_IMAGE = `${SITE_URL}/logo.png`;
+export const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 export interface SeoOptions {
   title: string;

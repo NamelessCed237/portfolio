@@ -10,26 +10,26 @@
       "greeting": "Salut, je suis",
       "name": "Bike Cedric",
       "title": "Développeur Full-Stack & Blockchain",
-      "subtitle": "Je développe des applications web, mobiles et blockchain : transferts d'argent, paiements en USDT/USDC, intégrations Mobile Money.",
+      "subtitle": "Je conçois et développe des SaaS, des applications web et mobiles, et des solutions de paiement : USDT/USDC, Mobile Money, transferts d'argent.",
       "cta": "Voir mes projets",
       "downloadCV": "Télécharger le CV"
     },
     "home": {
-      "role": "Développeur Full-Stack & Blockchain",
+      "role": "Développeur Full-Stack · SaaS & Blockchain",
       "available": "Disponible pour de nouveaux projets",
       "build": "Je construis",
       "rotating": [
-        "des dApps",
-        "des smart contracts",
+        "des SaaS",
         "des apps mobiles",
+        "des paiements crypto",
         "des plateformes Web3"
       ],
       "scroll": "Défiler",
       "tagline": "Qui transforme le café en smart contracts.",
       "statement": {
-        "lead": "Je construis des applications web, mobiles et blockchain qui tiennent la charge",
+        "lead": "Je construis des SaaS et des applications web, mobiles et blockchain qui tiennent la charge",
         "highlight": "et auxquelles on peut se fier",
-        "body": "Mon terrain, c'est l'argent qui circule : transferts, paiements en USDT/USDC, Mobile Money. Je m'occupe du code, de l'interface et de la mise en ligne. Le but est simple : un produit que des gens utilisent pour de vrai, sans mauvaise surprise."
+        "body": "Mon terrain, ce sont les produits SaaS et l'argent qui circule : paiements en USDT/USDC, Mobile Money, transferts. Je m'occupe de tout, du code à l'interface, de la gestion multi-clients à la mise en ligne. Le but est simple : un produit que des gens utilisent pour de vrai, sans mauvaise surprise."
       },
       "stats": {
         "projects": "Projets réalisés",
@@ -164,8 +164,8 @@
       "intro": {
         "eyebrow": "À propos",
         "title": "Qui suis-je",
-        "lead": "Développeur Full-Stack et blockchain, basé à Bafoussam, au Cameroun.",
-        "p1": "Je développe des applications web, mobiles et blockchain, de la première maquette à la mise en ligne. Ce qui me plaît, c'est de partir d'un besoin concret et d'en faire un outil fiable : transferts d'argent, paiements en stablecoins (USDT/USDC), intégrations Mobile Money, outils métier.",
+        "lead": "Développeur Full-Stack, créateur de SaaS et développeur blockchain, basé à Bafoussam, au Cameroun.",
+        "p1": "Je développe des SaaS, des applications web, mobiles et blockchain, de la première maquette à la mise en ligne. Ce qui me plaît, c'est de partir d'un besoin concret et d'en faire un outil fiable : plateformes SaaS multi-clients, paiements en stablecoins (USDT/USDC), intégrations Mobile Money, outils métier.",
         "p2": "Depuis décembre 2023, je suis développeur Full-Stack chez Lazer SARL. J'y livre des applications complètes, de l'interface au déploiement. Je tiens à un code propre, que quelqu'un d'autre pourra reprendre sans peine."
       },
       "strengths": {
@@ -266,14 +266,14 @@
       }
     },
     "footer": {
-      "tagline": "Développeur Full-Stack et blockchain à Bafoussam, Cameroun",
+      "tagline": "Développeur Full-Stack, SaaS et blockchain à Bafoussam, Cameroun",
       "copyright": "© 2026 Bike Cedric. Tous droits réservés.",
       "built": "Créé avec React & TypeScript"
     },
     "seo": {
       "home": {
-        "title": "Bike Cedric | Développeur Full-Stack & Blockchain au Cameroun",
-        "description": "Développeur Full-Stack et blockchain à Bafoussam (Cameroun). Applications web et mobiles, paiements USDT/USDC, intégrations Mobile Money MTN et Orange. Disponible pour vos projets."
+        "title": "Bike Cedric | Développeur Full-Stack, SaaS & Blockchain au Cameroun",
+        "description": "Développeur Full-Stack à Bafoussam (Cameroun). Je crée des SaaS, des applications web et mobiles, des paiements USDT/USDC et des intégrations Mobile Money. Disponible en freelance et à distance."
       },
       "about": {
         "title": "À propos de Bike Cedric, développeur Full-Stack",
@@ -284,8 +284,8 @@
         "description": "Les projets de Bike Cedric : Coinnective Pay (paiements USDT vers Mobile Money), Transfergratis (transfert d'argent vers l'Afrique), Tulivu (gestion P2P USDT/USDC) et d'autres applications web et mobiles."
       },
       "services": {
-        "title": "Services : développement web, mobile, API et blockchain",
-        "description": "Développement web React/Next.js, apps mobiles React Native, APIs NestJS/Laravel, paiements crypto USDT/USDC, intégration Mobile Money et mise en production."
+        "title": "Services : SaaS, web, mobile, API et blockchain",
+        "description": "Création de SaaS, développement web React/Next.js, apps mobiles React Native, APIs NestJS/Laravel, paiements crypto USDT/USDC, intégration Mobile Money et mise en production."
       },
       "contact": {
         "title": "Contact : parlons de votre projet",

@@ -13,6 +13,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createOgRenderer } from "./og.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -20,10 +21,17 @@ const dist = join(root, "dist");
 const SITE_URL = (process.env.VITE_SITE_URL || "https://www.bncstack.com").replace(/\/+$/, "");
 const API_URL = (process.env.VITE_API_URL || "https://api.bncstack.com/api").replace(/\/+$/, "");
 const SITE_NAME = "Bike Cedric";
-const DEFAULT_IMAGE = `${SITE_URL}/logo.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 const fr = JSON.parse(await readFile(join(root, "src/i18n/locales/fr.json"), "utf8"));
 const shell = await readFile(join(dist, "index.html"), "utf8");
+
+// Share images: one for the site, one per blog post (built below).
+const og = await createOgRenderer({
+  photoPath: join(root, "public/profile.jpg"),
+  domain: SITE_URL.replace(/^https?:\/\//, ""),
+});
+await writeFile(join(dist, "og-image.png"), await og.site({ title: fr.seo.home.title.replace(/^Bike Cedric \| /, ""), summary: fr.seo.home.description }));
 
 // ---------- helpers ----------
 const esc = (s = "") =>
@@ -236,7 +244,7 @@ for (const post of posts) {
     title,
     description,
     type: "article",
-    image: mediaUrl(post.cover || post.image),
+    image: `${SITE_URL}/og/blog/${post.slug}.png`,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -251,6 +259,22 @@ for (const post of posts) {
     ],
     body: simpleBody(title, clip(description, 400)),
   });
+}
+
+// ---------- share images for posts ----------
+await mkdir(join(dist, "og/blog"), { recursive: true });
+for (const post of posts) {
+  if (!post.slug) continue;
+  const when = post.publishedAt || post.createdAt;
+  await writeFile(
+    join(dist, "og/blog", `${post.slug}.png`),
+    await og.post({
+      title: pick(post.title),
+      summary: pick(post.excerpt),
+      tags: post.tags ?? [],
+      date: when ? new Date(when).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "",
+    }),
+  );
 }
 
 // ---------- write ----------

@@ -10,26 +10,26 @@
       "greeting": "Hi, I'm",
       "name": "Bike Cedric",
       "title": "Full-Stack & Blockchain Developer",
-      "subtitle": "I build web, mobile and blockchain apps: money transfers, USDT/USDC payments, Mobile Money integrations.",
+      "subtitle": "I design and build SaaS products, web and mobile apps, and payment solutions: USDT/USDC, Mobile Money, money transfers.",
       "cta": "View my projects",
       "downloadCV": "Download CV"
     },
     "home": {
-      "role": "Full-Stack & Blockchain Developer",
+      "role": "Full-Stack Developer · SaaS & Blockchain",
       "available": "Available for new projects",
       "build": "I build",
       "rotating": [
-        "dApps",
-        "smart contracts",
+        "SaaS products",
         "mobile apps",
+        "crypto payments",
         "Web3 platforms"
       ],
       "scroll": "Scroll",
       "tagline": "Who turns coffee into smart contracts.",
       "statement": {
-        "lead": "I build web, mobile and blockchain apps that hold up under load",
+        "lead": "I build SaaS products and web, mobile and blockchain apps that hold up under load",
         "highlight": "and that people can rely on",
-        "body": "Most of my work is about moving money: transfers, USDT/USDC payments, Mobile Money. I write the code, shape the interface and handle the launch. The goal is a product real people use without nasty surprises."
+        "body": "My focus is SaaS products and moving money: USDT/USDC payments, Mobile Money, transfers. I handle the whole thing, from code to interface, from multi-tenant setup to launch. The goal is a product real people use without nasty surprises."
       },
       "stats": {
         "projects": "Projects delivered",
@@ -164,8 +164,8 @@
       "intro": {
         "eyebrow": "About",
         "title": "Who I am",
-        "lead": "Full-Stack and blockchain developer, based in Bafoussam, Cameroon.",
-        "p1": "I build web, mobile and blockchain apps, from the first mockup to launch. What I enjoy most is taking a concrete need and turning it into a tool people can count on: money transfers, stablecoin payments (USDT/USDC), Mobile Money integrations, business tools.",
+        "lead": "Full-Stack developer, SaaS builder and blockchain developer, based in Bafoussam, Cameroon.",
+        "p1": "I build SaaS products and web, mobile and blockchain apps, from the first mockup to launch. What I enjoy most is taking a concrete need and turning it into a tool people can count on: multi-tenant SaaS platforms, stablecoin payments (USDT/USDC), Mobile Money integrations, business tools.",
         "p2": "Since December 2023 I've been a Full-Stack developer at Lazer SARL, where I ship complete apps, from interface to deployment. I care about clean code that someone else can pick up without a headache."
       },
       "strengths": {
@@ -266,14 +266,14 @@
       }
     },
     "footer": {
-      "tagline": "Full-Stack and blockchain developer in Bafoussam, Cameroon",
+      "tagline": "Full-Stack, SaaS and blockchain developer in Bafoussam, Cameroon",
       "copyright": "© 2026 Bike Cedric. All rights reserved.",
       "built": "Built with React & TypeScript"
     },
     "seo": {
       "home": {
-        "title": "Bike Cedric | Full-Stack & Blockchain Developer in Cameroon",
-        "description": "Full-Stack and blockchain developer in Bafoussam, Cameroon. Web and mobile apps, USDT/USDC payments, MTN and Orange Mobile Money integrations. Available for projects."
+        "title": "Bike Cedric | Full-Stack, SaaS & Blockchain Developer in Cameroon",
+        "description": "Full-Stack developer in Bafoussam, Cameroon. I build SaaS products, web and mobile apps, USDT/USDC payments and Mobile Money integrations. Available for freelance and remote work."
       },
       "about": {
         "title": "About Bike Cedric, Full-Stack developer",
@@ -284,8 +284,8 @@
         "description": "Projects by Bike Cedric: Coinnective Pay (USDT to Mobile Money payments), Transfergratis (money transfers to Africa), Tulivu (P2P USDT/USDC management) and other web and mobile apps."
       },
       "services": {
-        "title": "Services: web, mobile, API and blockchain development",
-        "description": "React/Next.js web development, React Native mobile apps, NestJS/Laravel APIs, USDT/USDC crypto payments, Mobile Money integration and deployment."
+        "title": "Services: SaaS, web, mobile, API and blockchain",
+        "description": "SaaS development, React/Next.js web apps, React Native mobile apps, NestJS/Laravel APIs, USDT/USDC crypto payments, Mobile Money integration and deployment."
       },
       "contact": {
         "title": "Contact: let's talk about your project",
