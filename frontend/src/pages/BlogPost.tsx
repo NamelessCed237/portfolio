@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
 import { PostContent } from "@/components/PostContent";
+import { ShareButtons } from "@/components/ShareButtons";
 import { api, resolveMediaUrl } from "@/lib/api";
 import { SITE_URL, breadcrumb, clip, useSeo } from "@/lib/seo";
 import { shownLang, type Bi } from "@/lib/bilingual";
@@ -122,7 +123,8 @@ const BlogPost = () => {
               <img src={resolveMediaUrl(post.cover)} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-border object-cover" />
             )}
             <PostContent text={post.content[lang]} lang={lang} />
-            <div className="mt-12 border-t border-border pt-8">{back}</div>
+            <ShareButtons url={`${SITE_URL}/blog/${post.slug}`} title={post.title[lang]} lang={lang} />
+            <div className="mt-8">{back}</div>
           </article>
         )}
       </main>
