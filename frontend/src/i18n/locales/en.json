@@ -10,7 +10,7 @@
       "greeting": "Hi, I'm",
       "name": "Bike Cedric",
       "title": "Full-Stack & Blockchain Developer",
-      "subtitle": "I design and build SaaS products, web and mobile apps, and payment solutions: USDT/USDC, Mobile Money, money transfers.",
+      "subtitle": "I take your product from idea to launch: interface, API, database, USDT/USDC and Mobile Money payments. Coinnective Pay and Transfergratis are already live.",
       "cta": "View my projects",
       "downloadCV": "Download CV"
     },
@@ -19,7 +19,7 @@
       "available": "Available for new projects",
       "build": "I build",
       "rotating": [
-        "SaaS products",
+        "multi-tenant SaaS",
         "mobile apps",
         "crypto payments",
         "Web3 platforms"
@@ -27,9 +27,30 @@
       "scroll": "Scroll",
       "tagline": "Who turns coffee into smart contracts.",
       "statement": {
-        "lead": "I build SaaS products and web, mobile and blockchain apps that hold up under load",
-        "highlight": "and that people can rely on",
-        "body": "My focus is SaaS products and moving money: USDT/USDC payments, Mobile Money, transfers. I handle the whole thing, from code to interface, from multi-tenant setup to launch. The goal is a product real people use without nasty surprises."
+        "lead": "I turn a real need into a live product",
+        "highlight": "that people actually use",
+        "body": "I’m a full-stack developer based in Bafoussam, Cameroon. Most of my work is SaaS and anything that moves money: USDT/USDC payments, Mobile Money, transfers.",
+        "body2": "I handle the whole project, from the interface to production. You deal with one person from start to finish, and you get code someone else can pick up without a rewrite.",
+        "now": "Currently",
+        "more": "My full background"
+      },
+      "pillars": {
+        "saas": {
+          "title": "Multi-tenant SaaS",
+          "text": "Accounts, roles, separate workspaces per client and an admin dashboard, planned from the first version."
+        },
+        "payments": {
+          "title": "Crypto & Mobile Money payments",
+          "text": "USDT and USDC on Tron and Ethereum, MTN MoMo, Orange Money. It’s the core of Coinnective Pay and Transfergratis."
+        },
+        "mobile": {
+          "title": "Mobile apps",
+          "text": "Android and iOS with React Native, plugged into the same API as the web version."
+        },
+        "launch": {
+          "title": "All the way to launch",
+          "text": "Docker, VPS, Nginx or Vercel, domain name, HTTPS. And I stay around after launch."
+        }
       },
       "stats": {
         "projects": "Projects delivered",

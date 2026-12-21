@@ -1,5 +1,6 @@
 import { Github, Linkedin, Twitter, Mail, type LucideIcon } from "lucide-react";
 import { useApiData } from "./useApiData";
+import { resolveMediaUrl } from "./api";
 
 export interface SocialLink {
   label: string;
@@ -22,5 +23,16 @@ export function useSocials() {
     { label: "Email", href: email ? `mailto:${email}` : "", icon: Mail },
   ].filter((s) => s.href);
 
-  return { settings, email, socials };
+  // CV uploaded in the admin. Our own uploads get ?download=1 so the browser
+  // saves the PDF; an external link just opens in a new tab.
+  const cvUrl = resolveMediaUrl(settings.cvUrl);
+  const cvManaged = cvUrl.includes("/api/uploads/");
+  const cv = cvUrl
+    ? {
+        href: cvManaged ? `${cvUrl}${cvUrl.includes("?") ? "&" : "?"}download=1` : cvUrl,
+        props: cvManaged ? { download: true } : { target: "_blank", rel: "noopener noreferrer" },
+      }
+    : null;
+
+  return { settings, email, socials, cv };
 }

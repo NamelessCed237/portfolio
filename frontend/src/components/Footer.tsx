@@ -1,19 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowUp, FileDown } from "lucide-react";
-import { resolveMediaUrl } from "@/lib/api";
 import { useSocials } from "@/lib/useSocials";
 
 export const Footer = () => {
   const { t } = useTranslation();
-  const { settings, socials } = useSocials();
-  const cvUrl = resolveMediaUrl(settings.cvUrl);
-  const isManagedUpload = Boolean(cvUrl && cvUrl.includes("/api/uploads/"));
-  const cvDownloadUrl = cvUrl
-    ? isManagedUpload
-      ? `${cvUrl}${cvUrl.includes("?") ? "&" : "?"}download=1`
-      : cvUrl
-    : "";
+  const { settings, socials, cv } = useSocials();
 
   const links = [
     { label: t("nav.about"), href: "/#about" },
@@ -36,11 +28,10 @@ export const Footer = () => {
               <span className="text-base font-semibold tracking-tight">Bike Cedric</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("footer.tagline")}</p>
-            {cvUrl && (
+            {cv && (
               <a
-                href={cvDownloadUrl}
-                download
-                {...(!isManagedUpload ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                href={cv.href}
+                {...cv.props}
                 className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-primary/60 hover:text-primary"
               >
                 <FileDown className="h-4 w-4" /> {t("hero.downloadCV")}

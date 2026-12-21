@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, FileDown } from "lucide-react";
 import { SplitText } from "@/components/anim/SplitText";
 import { RotatingText } from "@/components/anim/RotatingText";
 import { Magnetic } from "@/components/anim/Magnetic";
@@ -13,9 +13,9 @@ const MARQUEE = ["SAAS", "FULL-STACK", "WEB3", "BLOCKCHAIN", "MOBILE", "PAIEMENT
 const PHOTO = "/profile.jpg";
 
 export const Hero = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const rotating = t("home.rotating", { returnObjects: true }) as string[];
-  const { socials } = useSocials();
+  const { socials, cv } = useSocials();
 
   return (
     <section id="top" className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-28">
@@ -54,9 +54,13 @@ export const Hero = () => {
           >
             <p className="text-2xl font-medium leading-tight sm:text-3xl">
               {t("home.build")}{" "}
-              <RotatingText words={rotating} className="font-semibold text-primary" />
+              <RotatingText
+                words={rotating}
+                and={i18n.language?.startsWith("en") ? "and" : "et"}
+                className="font-semibold text-primary"
+              />
             </p>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
               {t("hero.subtitle")}
             </p>
 
@@ -70,6 +74,18 @@ export const Hero = () => {
                   <ArrowDownRight className="h-4 w-4" />
                 </Link>
               </Magnetic>
+              {cv && (
+                <Magnetic>
+                  <a
+                    href={cv.href}
+                    {...cv.props}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-6 py-3.5 text-sm font-semibold backdrop-blur transition-colors hover:border-primary/60 hover:text-primary"
+                  >
+                    <FileDown className="h-4 w-4" />
+                    {t("hero.downloadCV")}
+                  </a>
+                </Magnetic>
+              )}
               <div className="flex items-center gap-1.5">
                 {socials.map((s) => (
                   <Magnetic key={s.label} strength={0.5}>
