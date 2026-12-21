@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
+import { PostContent } from "@/components/PostContent";
 import { api, resolveMediaUrl } from "@/lib/api";
 import { SITE_URL, breadcrumb, clip, useSeo } from "@/lib/seo";
 import { shownLang, type Bi } from "@/lib/bilingual";
@@ -120,9 +121,7 @@ const BlogPost = () => {
             {post.cover && (
               <img src={resolveMediaUrl(post.cover)} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-border object-cover" />
             )}
-            <div lang={lang} className="mt-8 whitespace-pre-wrap text-base leading-relaxed text-foreground/90">
-              {post.content[lang]}
-            </div>
+            <PostContent text={post.content[lang]} lang={lang} />
             <div className="mt-12 border-t border-border pt-8">{back}</div>
           </article>
         )}
