@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Save, X, Loader2, Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
 import { Field, type Bi } from "./fields";
 import { FileUpload } from "./FileUpload";
-import { MarkdownToolbar } from "./MarkdownToolbar";
+import { MarkdownEditor } from "./MarkdownToolbar";
 
 interface Post {
   id: string;
@@ -55,7 +55,6 @@ const AdminBlog = () => {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<Post | null>(null);
   const [saving, setSaving] = useState(false);
-  const contentRef = useRef<HTMLTextAreaElement>(null);
 
   const load = async () => {
     setLoading(true);
@@ -152,11 +151,7 @@ const AdminBlog = () => {
                 <Textarea rows={3} value={e.excerpt[lang]} onChange={(ev) => setText("excerpt", ev.target.value)} />
               </Field>
               <Field label={`Contenu (${lang.toUpperCase()})`}>
-                <MarkdownToolbar target={contentRef} value={e.content[lang]} onChange={(v) => setText("content", v)} />
-                <Textarea ref={contentRef} rows={18} value={e.content[lang]} onChange={(ev) => setText("content", ev.target.value)} className="font-mono text-sm leading-relaxed" />
-                <p className="text-xs text-muted-foreground">
-                  Sélectionne du texte puis clique sur un bouton. Syntaxe : **gras**, *italique*, ## titre, - puce, 1. numéro, [texte](lien).
-                </p>
+                <MarkdownEditor value={e.content[lang]} onChange={(v) => setText("content", v)} />
               </Field>
             </div>
           </div>
