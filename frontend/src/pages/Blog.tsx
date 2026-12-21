@@ -7,8 +7,8 @@ import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
 import { resolveMediaUrl } from "@/lib/api";
 import { useApiData } from "@/lib/useApiData";
+import { shownLang, type Bi } from "@/lib/bilingual";
 
-interface Bi { fr: string; en: string }
 interface Post {
   id: string;
   slug: string;
@@ -40,7 +40,9 @@ const Blog = () => {
           </p>
         ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {posts.map((p) => (
+            {posts.map((p) => {
+              const l = shownLang(p, lang);
+              return (
               <Link key={p.id} to={`/blog/${p.slug}`} className="card-surface group overflow-hidden">
                 {p.cover && (
                   <div className="aspect-[16/9] overflow-hidden">
@@ -49,10 +51,17 @@ const Blog = () => {
                 )}
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-2">
-                    <h2 className="text-xl font-semibold tracking-tight">{p.title[lang]}</h2>
+                    <h2 lang={l} className="text-xl font-semibold tracking-tight">
+                      {p.title[l]}
+                      {l !== lang && (
+                        <span className="ml-2 rounded bg-secondary px-1.5 py-0.5 align-middle font-mono text-[10px] uppercase text-muted-foreground">
+                          {l}
+                        </span>
+                      )}
+                    </h2>
                     <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.excerpt[lang]}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.excerpt[l]}</p>
                   {p.tags.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-2">
                       {p.tags.map((tag) => (
@@ -62,7 +71,8 @@ const Blog = () => {
                   )}
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         )}
       </main>

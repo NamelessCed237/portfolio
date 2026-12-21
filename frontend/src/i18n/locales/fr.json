@@ -10,26 +10,47 @@
       "greeting": "Salut, je suis",
       "name": "Bike Cedric",
       "title": "Développeur Full-Stack & Blockchain",
-      "subtitle": "Je développe des applications web, mobiles et blockchain : transferts d'argent, paiements en USDT/USDC, intégrations Mobile Money.",
+      "subtitle": "Je prends votre produit de l’idée à la mise en ligne : interface, API, base de données, paiements USDT/USDC et Mobile Money. Coinnective Pay et Transfergratis tournent déjà en production.",
       "cta": "Voir mes projets",
       "downloadCV": "Télécharger le CV"
     },
     "home": {
-      "role": "Développeur Full-Stack & Blockchain",
+      "role": "Développeur Full-Stack · SaaS & Blockchain",
       "available": "Disponible pour de nouveaux projets",
       "build": "Je construis",
       "rotating": [
-        "des dApps",
-        "des smart contracts",
+        "des SaaS multi-clients",
         "des apps mobiles",
+        "des paiements crypto",
         "des plateformes Web3"
       ],
       "scroll": "Défiler",
       "tagline": "Qui transforme le café en smart contracts.",
       "statement": {
-        "lead": "Je construis des applications web, mobiles et blockchain qui tiennent la charge",
-        "highlight": "et auxquelles on peut se fier",
-        "body": "Mon terrain, c'est l'argent qui circule : transferts, paiements en USDT/USDC, Mobile Money. Je m'occupe du code, de l'interface et de la mise en ligne. Le but est simple : un produit que des gens utilisent pour de vrai, sans mauvaise surprise."
+        "lead": "Je transforme un besoin concret en produit en ligne",
+        "highlight": "que des gens utilisent vraiment",
+        "body": "Je suis développeur full-stack à Bafoussam. Je travaille surtout sur des SaaS et sur tout ce qui fait circuler de l’argent : paiements en USDT/USDC, Mobile Money, transferts.",
+        "body2": "Je prends le projet en entier, de l’interface à la mise en production. Vous avez un seul interlocuteur du début à la fin, et un code que quelqu’un d’autre pourra reprendre sans tout réécrire.",
+        "now": "En ce moment",
+        "more": "Mon parcours en détail"
+      },
+      "pillars": {
+        "saas": {
+          "title": "SaaS multi-clients",
+          "text": "Comptes, rôles, espaces séparés par client et tableau de bord d’administration, prévus dès la première version."
+        },
+        "payments": {
+          "title": "Paiements crypto & Mobile Money",
+          "text": "USDT et USDC sur Tron et Ethereum, MTN MoMo, Orange Money. C’est le cœur de Coinnective Pay et de Transfergratis."
+        },
+        "mobile": {
+          "title": "Apps mobiles",
+          "text": "Android et iOS en React Native, branchées sur la même API que la version web."
+        },
+        "launch": {
+          "title": "Jusqu’à la mise en ligne",
+          "text": "Docker, VPS, Nginx ou Vercel, nom de domaine, HTTPS. Et je reste là après le lancement."
+        }
       },
       "stats": {
         "projects": "Projets réalisés",
@@ -164,8 +185,8 @@
       "intro": {
         "eyebrow": "À propos",
         "title": "Qui suis-je",
-        "lead": "Développeur Full-Stack et blockchain, basé à Bafoussam, au Cameroun.",
-        "p1": "Je développe des applications web, mobiles et blockchain, de la première maquette à la mise en ligne. Ce qui me plaît, c'est de partir d'un besoin concret et d'en faire un outil fiable : transferts d'argent, paiements en stablecoins (USDT/USDC), intégrations Mobile Money, outils métier.",
+        "lead": "Développeur Full-Stack, créateur de SaaS et développeur blockchain, basé à Bafoussam, au Cameroun.",
+        "p1": "Je développe des SaaS, des applications web, mobiles et blockchain, de la première maquette à la mise en ligne. Ce qui me plaît, c'est de partir d'un besoin concret et d'en faire un outil fiable : plateformes SaaS multi-clients, paiements en stablecoins (USDT/USDC), intégrations Mobile Money, outils métier.",
         "p2": "Depuis décembre 2023, je suis développeur Full-Stack chez Lazer SARL. J'y livre des applications complètes, de l'interface au déploiement. Je tiens à un code propre, que quelqu'un d'autre pourra reprendre sans peine."
       },
       "strengths": {
@@ -266,14 +287,14 @@
       }
     },
     "footer": {
-      "tagline": "Développeur Full-Stack et blockchain à Bafoussam, Cameroun",
+      "tagline": "Développeur Full-Stack, SaaS et blockchain à Bafoussam, Cameroun",
       "copyright": "© 2026 Bike Cedric. Tous droits réservés.",
       "built": "Créé avec React & TypeScript"
     },
     "seo": {
       "home": {
-        "title": "Bike Cedric | Développeur Full-Stack & Blockchain au Cameroun",
-        "description": "Développeur Full-Stack et blockchain à Bafoussam (Cameroun). Applications web et mobiles, paiements USDT/USDC, intégrations Mobile Money MTN et Orange. Disponible pour vos projets."
+        "title": "Bike Cedric | Développeur Full-Stack, SaaS & Blockchain au Cameroun",
+        "description": "Développeur Full-Stack à Bafoussam (Cameroun). Je crée des SaaS, des applications web et mobiles, des paiements USDT/USDC et des intégrations Mobile Money. Disponible en freelance et à distance."
       },
       "about": {
         "title": "À propos de Bike Cedric, développeur Full-Stack",
@@ -284,8 +305,8 @@
         "description": "Les projets de Bike Cedric : Coinnective Pay (paiements USDT vers Mobile Money), Transfergratis (transfert d'argent vers l'Afrique), Tulivu (gestion P2P USDT/USDC) et d'autres applications web et mobiles."
       },
       "services": {
-        "title": "Services : développement web, mobile, API et blockchain",
-        "description": "Développement web React/Next.js, apps mobiles React Native, APIs NestJS/Laravel, paiements crypto USDT/USDC, intégration Mobile Money et mise en production."
+        "title": "Services : SaaS, web, mobile, API et blockchain",
+        "description": "Création de SaaS, développement web React/Next.js, apps mobiles React Native, APIs NestJS/Laravel, paiements crypto USDT/USDC, intégration Mobile Money et mise en production."
       },
       "contact": {
         "title": "Contact : parlons de votre projet",

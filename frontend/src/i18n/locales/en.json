@@ -10,26 +10,47 @@
       "greeting": "Hi, I'm",
       "name": "Bike Cedric",
       "title": "Full-Stack & Blockchain Developer",
-      "subtitle": "I build web, mobile and blockchain apps: money transfers, USDT/USDC payments, Mobile Money integrations.",
+      "subtitle": "I take your product from idea to launch: interface, API, database, USDT/USDC and Mobile Money payments. Coinnective Pay and Transfergratis are already live.",
       "cta": "View my projects",
       "downloadCV": "Download CV"
     },
     "home": {
-      "role": "Full-Stack & Blockchain Developer",
+      "role": "Full-Stack Developer · SaaS & Blockchain",
       "available": "Available for new projects",
       "build": "I build",
       "rotating": [
-        "dApps",
-        "smart contracts",
+        "multi-tenant SaaS",
         "mobile apps",
+        "crypto payments",
         "Web3 platforms"
       ],
       "scroll": "Scroll",
       "tagline": "Who turns coffee into smart contracts.",
       "statement": {
-        "lead": "I build web, mobile and blockchain apps that hold up under load",
-        "highlight": "and that people can rely on",
-        "body": "Most of my work is about moving money: transfers, USDT/USDC payments, Mobile Money. I write the code, shape the interface and handle the launch. The goal is a product real people use without nasty surprises."
+        "lead": "I turn a real need into a live product",
+        "highlight": "that people actually use",
+        "body": "I’m a full-stack developer based in Bafoussam, Cameroon. Most of my work is SaaS and anything that moves money: USDT/USDC payments, Mobile Money, transfers.",
+        "body2": "I handle the whole project, from the interface to production. You deal with one person from start to finish, and you get code someone else can pick up without a rewrite.",
+        "now": "Currently",
+        "more": "My full background"
+      },
+      "pillars": {
+        "saas": {
+          "title": "Multi-tenant SaaS",
+          "text": "Accounts, roles, separate workspaces per client and an admin dashboard, planned from the first version."
+        },
+        "payments": {
+          "title": "Crypto & Mobile Money payments",
+          "text": "USDT and USDC on Tron and Ethereum, MTN MoMo, Orange Money. It’s the core of Coinnective Pay and Transfergratis."
+        },
+        "mobile": {
+          "title": "Mobile apps",
+          "text": "Android and iOS with React Native, plugged into the same API as the web version."
+        },
+        "launch": {
+          "title": "All the way to launch",
+          "text": "Docker, VPS, Nginx or Vercel, domain name, HTTPS. And I stay around after launch."
+        }
       },
       "stats": {
         "projects": "Projects delivered",
@@ -164,8 +185,8 @@
       "intro": {
         "eyebrow": "About",
         "title": "Who I am",
-        "lead": "Full-Stack and blockchain developer, based in Bafoussam, Cameroon.",
-        "p1": "I build web, mobile and blockchain apps, from the first mockup to launch. What I enjoy most is taking a concrete need and turning it into a tool people can count on: money transfers, stablecoin payments (USDT/USDC), Mobile Money integrations, business tools.",
+        "lead": "Full-Stack developer, SaaS builder and blockchain developer, based in Bafoussam, Cameroon.",
+        "p1": "I build SaaS products and web, mobile and blockchain apps, from the first mockup to launch. What I enjoy most is taking a concrete need and turning it into a tool people can count on: multi-tenant SaaS platforms, stablecoin payments (USDT/USDC), Mobile Money integrations, business tools.",
         "p2": "Since December 2023 I've been a Full-Stack developer at Lazer SARL, where I ship complete apps, from interface to deployment. I care about clean code that someone else can pick up without a headache."
       },
       "strengths": {
@@ -266,14 +287,14 @@
       }
     },
     "footer": {
-      "tagline": "Full-Stack and blockchain developer in Bafoussam, Cameroon",
+      "tagline": "Full-Stack, SaaS and blockchain developer in Bafoussam, Cameroon",
       "copyright": "© 2026 Bike Cedric. All rights reserved.",
       "built": "Built with React & TypeScript"
     },
     "seo": {
       "home": {
-        "title": "Bike Cedric | Full-Stack & Blockchain Developer in Cameroon",
-        "description": "Full-Stack and blockchain developer in Bafoussam, Cameroon. Web and mobile apps, USDT/USDC payments, MTN and Orange Mobile Money integrations. Available for projects."
+        "title": "Bike Cedric | Full-Stack, SaaS & Blockchain Developer in Cameroon",
+        "description": "Full-Stack developer in Bafoussam, Cameroon. I build SaaS products, web and mobile apps, USDT/USDC payments and Mobile Money integrations. Available for freelance and remote work."
       },
       "about": {
         "title": "About Bike Cedric, Full-Stack developer",
@@ -284,8 +305,8 @@
         "description": "Projects by Bike Cedric: Coinnective Pay (USDT to Mobile Money payments), Transfergratis (money transfers to Africa), Tulivu (P2P USDT/USDC management) and other web and mobile apps."
       },
       "services": {
-        "title": "Services: web, mobile, API and blockchain development",
-        "description": "React/Next.js web development, React Native mobile apps, NestJS/Laravel APIs, USDT/USDC crypto payments, Mobile Money integration and deployment."
+        "title": "Services: SaaS, web, mobile, API and blockchain",
+        "description": "SaaS development, React/Next.js web apps, React Native mobile apps, NestJS/Laravel APIs, USDT/USDC crypto payments, Mobile Money integration and deployment."
       },
       "contact": {
         "title": "Contact: let's talk about your project",

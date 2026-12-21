@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
 /** Public origin of the site. Override with VITE_SITE_URL if the domain changes. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://bncstack.com").replace(/\/+$/, "");
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://www.bncstack.com").replace(/\/+$/, "");
 export const SITE_NAME = "Bike Cedric";
-export const DEFAULT_IMAGE = `${SITE_URL}/logo.png`;
+export const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 export interface SeoOptions {
   title: string;
@@ -16,6 +16,8 @@ export interface SeoOptions {
   /** Page-specific JSON-LD (schema.org). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   lang?: string;
+  /** Leave the head untouched (e.g. while data loads, keeping the prerendered tags). */
+  skip?: boolean;
 }
 
 /** Shortens text to a meta-description length without cutting a word in half. */
@@ -46,10 +48,11 @@ const setCanonical = (href: string) => {
 };
 
 /** Updates <title>, meta description, canonical, Open Graph, Twitter and page JSON-LD. */
-export const useSeo = ({ title, description, path, image, type = "website", noindex, jsonLd, lang }: SeoOptions) => {
+export const useSeo = ({ title, description, path, image, type = "website", noindex, jsonLd, lang, skip }: SeoOptions) => {
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : "";
 
   useEffect(() => {
+    if (skip) return;
     const url = `${SITE_URL}${path === "/" ? "/" : path.replace(/\/+$/, "")}`;
     const cleanTitle = title.replace(/[.\s]+$/, "");
     const fullTitle = cleanTitle.includes(SITE_NAME) ? cleanTitle : `${cleanTitle} | ${SITE_NAME}`;
@@ -79,7 +82,7 @@ export const useSeo = ({ title, description, path, image, type = "website", noin
       script.text = jsonLdString;
       document.head.appendChild(script);
     }
-  }, [title, description, path, image, type, noindex, jsonLdString, lang]);
+  }, [title, description, path, image, type, noindex, jsonLdString, lang, skip]);
 };
 
 export const breadcrumb = (items: { name: string; path: string }[]) => ({

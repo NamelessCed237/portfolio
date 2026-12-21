@@ -25,7 +25,8 @@ function load<T>(path: string): Promise<T> {
 /**
  * Fetches `path` from the API. `initial` is only the empty value shown while
  * loading or when the API is unreachable: the site never shows made-up data.
- * `loaded` turns true once the request has settled (success or failure).
+ * `loaded` turns true only once the API has answered: on failure it stays false,
+ * so pages never conclude "not found" (or noindex themselves) during an outage.
  */
 export function useApiState<T>(path: string, initial: T): { data: T; loaded: boolean } {
   const [state, setState] = useState<{ data: T; loaded: boolean }>({ data: initial, loaded: false });
@@ -37,7 +38,7 @@ export function useApiState<T>(path: string, initial: T): { data: T; loaded: boo
         if (active) setState({ data: d ?? initial, loaded: true });
       })
       .catch(() => {
-        if (active) setState((s) => ({ ...s, loaded: true }));
+        /* API unreachable: keep the empty value, loaded stays false */
       });
     return () => {
       active = false;

@@ -1,66 +1,66 @@
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, FileDown } from "lucide-react";
 import { SplitText } from "@/components/anim/SplitText";
 import { RotatingText } from "@/components/anim/RotatingText";
 import { Magnetic } from "@/components/anim/Magnetic";
 import { Marquee } from "@/components/anim/Marquee";
-import { Hero3D } from "@/components/three/Hero3D";
 import { useSocials } from "@/lib/useSocials";
+import { HexPortrait, HEX_CLIP } from "@/components/HexPortrait";
 
-const MARQUEE = ["WEB3", "BLOCKCHAIN", "DEFI", "FULL-STACK", "MOBILE", "SMART CONTRACTS"];
+const MARQUEE = ["SAAS", "FULL-STACK", "WEB3", "BLOCKCHAIN", "MOBILE", "PAIEMENTS", "SMART CONTRACTS"];
+const PHOTO = "/profile.jpg";
 
 export const Hero = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const rotating = t("home.rotating", { returnObjects: true }) as string[];
-  const { socials } = useSocials();
-
-  // Only mount the (heavy) 3D scene on desktop so mobile never loads three.js.
-  const [is3D, setIs3D] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setIs3D(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const { socials, cv } = useSocials();
 
   return (
     <section id="top" className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-28">
       <div className="dotted-grid pointer-events-none absolute inset-0" />
-      {is3D && (
-        <Hero3D className="absolute right-[-6%] top-1/2 z-0 h-[70%] w-[55%] -translate-y-1/2 opacity-90 lg:right-0" />
-      )}
 
-      <div className="container-px relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
-        >
-          <span>{t("home.role")}</span>
-          <span className="hidden sm:inline">Bafoussam, Cameroun</span>
-        </motion.div>
+      <div className="container-px relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground"
+          >
+            {/* Mobile: small hexagon photo next to the role */}
+            <img
+              src={PHOTO}
+              alt="Bike Cedric"
+              width={48}
+              height={48}
+              className="h-12 w-12 object-cover md:hidden"
+              style={{ clipPath: HEX_CLIP }}
+            />
+            <span>{t("home.role")}</span>
+            <span className="hidden sm:inline">Bafoussam, Cameroun</span>
+          </motion.div>
 
-        <h1 className="headline text-[clamp(3rem,13vw,11rem)]">
-          <SplitText text="Bike Cedric" immediate />
-        </h1>
+          <h1 className="headline whitespace-nowrap text-[clamp(3rem,12vw,9rem)] md:text-[clamp(3rem,8.5vw,8rem)]">
+            <SplitText text="Bike Cedric" immediate />
+          </h1>
 
-        <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="max-w-xl"
+            className="mt-6 max-w-xl"
           >
             <p className="text-2xl font-medium leading-tight sm:text-3xl">
               {t("home.build")}{" "}
-              <RotatingText words={rotating} className="font-semibold text-primary" />
+              <RotatingText
+                words={rotating}
+                and={i18n.language?.startsWith("en") ? "and" : "et"}
+                className="font-semibold text-primary"
+              />
             </p>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
               {t("hero.subtitle")}
             </p>
 
@@ -74,6 +74,18 @@ export const Hero = () => {
                   <ArrowDownRight className="h-4 w-4" />
                 </Link>
               </Magnetic>
+              {cv && (
+                <Magnetic>
+                  <a
+                    href={cv.href}
+                    {...cv.props}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-6 py-3.5 text-sm font-semibold backdrop-blur transition-colors hover:border-primary/60 hover:text-primary"
+                  >
+                    <FileDown className="h-4 w-4" />
+                    {t("hero.downloadCV")}
+                  </a>
+                </Magnetic>
+              )}
               <div className="flex items-center gap-1.5">
                 {socials.map((s) => (
                   <Magnetic key={s.label} strength={0.5}>
@@ -91,17 +103,11 @@ export const Hero = () => {
               </div>
             </div>
           </motion.div>
+        </div>
 
-          <motion.a
-            href="#about"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="hidden items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
-          >
-            <span className="h-10 w-px bg-border" />
-            {t("home.scroll")}
-          </motion.a>
+        {/* Desktop: hexagon portrait, drawn like the <Bnc> logo */}
+        <div className="hidden pr-16 md:block">
+          <HexPortrait src={PHOTO} alt="Bike Cedric" />
         </div>
       </div>
 
