@@ -182,76 +182,150 @@ function split(text: string): Block[] {
   return blocks;
 }
 
-const BULLET_OR_NUM = ITEM;
 const SOURCE = /^\s*\[\d+\]\s+/;
+const ORDERED = /^\s*\d+[.)]\s/;
 // "1. Une évolution très rapide": a short numbered line with no sentence punctuation.
 const SECTION = /^\d+\.\s+[^.!?:;]{3,90}$/;
 const H2 = "mt-12 mb-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl";
 const H3 = "mt-8 mb-3 text-xl font-semibold tracking-tight text-foreground";
 
+const unbold = (s: string) => s.replace(/^\*\*(.+)\*\*$/, "$1");
+const isHr = (t: string) => /^(-{3,}|\*{3,}|_{3,})$/.test(t);
+const isHeading = (t: string) => /^#{1,4}\s+\S/.test(t);
+const startsTable = (lines: string[], i: number) => lines[i].includes("|") && i + 1 < lines.length && isTable([lines[i], lines[i + 1]]);
+
+/** A line that is structural on its own (it ends the paragraph being collected). */
+const isBlockStart = (lines: string[], i: number) => {
+  const t = lines[i].trim();
+  return isHeading(t) || ITEM.test(lines[i]) || t.startsWith(">") || isHr(t) || SOURCE.test(lines[i]) || startsTable(lines, i);
+};
+
+/**
+ * Reads a block of consecutive lines one line at a time, so a heading, a list
+ * and a paragraph can follow each other without blank lines between them.
+ */
 const Text = ({ lines }: { lines: string[] }): ReactNode => {
-  const first = lines[0].trim();
+  const out: ReactNode[] = [];
+  let para: string[] = [];
+  let k = 0;
+  const push = (node: ReactNode) => out.push(<Fragment key={k++}>{node}</Fragment>);
+  const flush = () => {
+    if (para.length) push(<p className="my-4 whitespace-pre-line">{inline(para.join("\n"))}</p>);
+    para = [];
+  };
 
-  // A heading followed by text with no blank line between them.
-  const h = first.match(/^(#{1,4})\s+(.+)$/);
-  if (h) {
-    const level = h[1].length <= 2 ? H2 : H3;
-    const Tag = h[1].length <= 2 ? "h2" : "h3";
-    return (
-      <>
-        <Tag className={level}>{inline(h[2])}</Tag>
-        {lines.length > 1 && <Text lines={lines.slice(1)} />}
-      </>
-    );
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const t = line.trim();
+    const next = lines[i + 1];
+
+    // Markdown headings.
+    const h = t.match(/^(#{1,4})\s+(.+)$/);
+    if (h) {
+      flush();
+      const big = h[1].length <= 2;
+      push(big ? <h2 className={H2}>{inline(unbold(h[2]))}</h2> : <h3 className={H3}>{inline(unbold(h[2]))}</h3>);
+      i++;
+      continue;
+    }
+
+    // Heading-like lines written without "#": only where a paragraph could start.
+    if (!para.length) {
+      if (SECTION.test(t) && (next === undefined || !ORDERED.test(next))) {
+        push(<h2 className={H2}>{inline(t)}</h2>);
+        i++;
+        continue;
+      }
+      const boldOnly = t.match(/^\*\*([^*]+)\*\*$/);
+      if (boldOnly && boldOnly[1].length <= 90 && !/[.!?:;]$/.test(boldOnly[1])) {
+        push(/^\d+\./.test(boldOnly[1]) ? <h2 className={H2}>{inline(boldOnly[1])}</h2> : <h3 className={H3}>{inline(boldOnly[1])}</h3>);
+        i++;
+        continue;
+      }
+      if (/^(sources?|references?|références?)\s*:?$/i.test(t)) {
+        push(<h2 className={H2}>{t.replace(/:$/, "")}</h2>);
+        i++;
+        continue;
+      }
+      if (t.length <= 60 && t.endsWith("?") && !ITEM.test(line) && !t.startsWith(">")) {
+        push(<h3 className={H3}>{inline(t)}</h3>);
+        i++;
+        continue;
+      }
+      // "1) Title. Explanation" alone on its line: number in colour, lead-in in bold.
+      const lead = t.match(/^(\d+\))\s+([^.!?]{3,90}[.!?])\s+([\s\S]*)$/);
+      if (lead) {
+        push(
+          <p className="my-4">
+            <span className="mr-2 font-mono text-primary">{lead[1]}</span>
+            <strong className="font-semibold text-foreground">{lead[2]}</strong> {inline(lead[3])}
+          </p>,
+        );
+        i++;
+        continue;
+      }
+    }
+
+    if (isHr(t)) {
+      flush();
+      push(<hr className="my-10 border-border" />);
+      i++;
+      continue;
+    }
+
+    if (t.startsWith(">")) {
+      flush();
+      const q: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) q.push(lines[i++].replace(/^\s*>\s?/, ""));
+      push(<blockquote className="my-6 border-l-2 border-primary pl-4 italic text-muted-foreground">{inline(q.join(" "))}</blockquote>);
+      continue;
+    }
+
+    if (startsTable(lines, i)) {
+      flush();
+      const rows: string[] = [];
+      while (i < lines.length && lines[i].includes("|")) rows.push(lines[i++]);
+      push(<Table lines={rows} />);
+      continue;
+    }
+
+    if (SOURCE.test(line)) {
+      flush();
+      const src: string[] = [];
+      while (i < lines.length && SOURCE.test(lines[i])) src.push(lines[i++]);
+      push(
+        <ul className="my-6 space-y-2 text-sm text-muted-foreground">
+          {src.map((l, j) => {
+            const n = l.match(/^\s*(\[\d+\])\s+(.*)$/)!;
+            return (
+              <li key={j} className="flex gap-3">
+                <span className="shrink-0 font-mono text-primary">{n[1]}</span>
+                <span className="min-w-0 break-words">{inline(n[2])}</span>
+              </li>
+            );
+          })}
+        </ul>,
+      );
+      continue;
+    }
+
+    if (ITEM.test(line)) {
+      flush();
+      const items: string[] = [];
+      while (i < lines.length && ITEM.test(lines[i])) items.push(lines[i++]);
+      push(<List lines={items} />);
+      continue;
+    }
+
+    para.push(line);
+    i++;
+    // Keep collecting until something structural starts.
+    while (i < lines.length && !isBlockStart(lines, i)) para.push(lines[i++]);
+    flush();
   }
-
-  if (lines.length === 1) {
-    if (SECTION.test(first)) return <h2 className={H2}>{inline(first)}</h2>;
-    if (/^(sources?|references?|références?)\s*:?$/i.test(first)) return <h2 className={H2}>{first.replace(/:$/, "")}</h2>;
-    if (first.length <= 60 && first.endsWith("?")) return <h3 className={H3}>{inline(first)}</h3>;
-    if (/^(-{3,}|\*{3,}|_{3,})$/.test(first)) return <hr className="my-10 border-border" />;
-  }
-
-  if (lines.every((l) => l.trim().startsWith(">"))) {
-    return (
-      <blockquote className="my-6 border-l-2 border-primary pl-4 italic text-muted-foreground">
-        {inline(lines.map((l) => l.replace(/^\s*>\s?/, "")).join(" "))}
-      </blockquote>
-    );
-  }
-
-  if (isTable(lines)) return <Table lines={lines} />;
-
-  if (lines.every((l) => SOURCE.test(l))) {
-    return (
-      <ul className="my-6 space-y-2 text-sm text-muted-foreground">
-        {lines.map((l, j) => {
-          const n = l.match(/^\s*(\[\d+\])\s+(.*)$/)!;
-          return (
-            <li key={j} className="flex gap-3">
-              <span className="shrink-0 font-mono text-primary">{n[1]}</span>
-              <span className="min-w-0 break-words">{inline(n[2])}</span>
-            </li>
-          );
-        })}
-      </ul>
-    );
-  }
-
-  // "1) Title. Explanation" alone in its paragraph: number in colour, lead-in in bold.
-  const lead = lines.length === 1 ? first.match(/^(\d+\))\s+([^.!?]{3,90}[.!?])\s+([\s\S]*)$/) : null;
-  if (lead) {
-    return (
-      <p className="my-4">
-        <span className="mr-2 font-mono text-primary">{lead[1]}</span>
-        <strong className="font-semibold text-foreground">{lead[2]}</strong> {inline(lead[3])}
-      </p>
-    );
-  }
-
-  if (lines.every((l) => BULLET_OR_NUM.test(l))) return <List lines={lines} />;
-
-  return <p className="my-4 whitespace-pre-line">{inline(lines.join("\n"))}</p>;
+  flush();
+  return <>{out}</>;
 };
 
 export const PostContent = ({ text, lang }: { text: string; lang?: string }) => (
