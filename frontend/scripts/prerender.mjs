@@ -29,9 +29,16 @@ const shell = await readFile(join(dist, "index.html"), "utf8");
 // Share images: one for the site, one per blog post (built below).
 const og = await createOgRenderer({
   photoPath: join(root, "public/profile.jpg"),
+  logoPath: join(root, "public/logo.png"),
   domain: SITE_URL.replace(/^https?:\/\//, ""),
 });
-await writeFile(join(dist, "og-image.png"), await og.site({ title: fr.seo.home.title.replace(/^Bike Cedric \| /, ""), summary: fr.seo.home.description }));
+await writeFile(
+  join(dist, "og-image.png"),
+  await og.site({
+    title: "Je construis des SaaS et des paiements qui tiennent la charge.",
+    summary: "Applications web et mobiles, USDT/USDC, Mobile Money. Du premier écran à la mise en production.",
+  }),
+);
 
 // ---------- helpers ----------
 const esc = (s = "") =>
@@ -269,6 +276,7 @@ for (const post of posts) {
   await writeFile(
     join(dist, "og/blog", `${post.slug}.png`),
     await og.post({
+      slug: post.slug,
       title: pick(post.title),
       summary: pick(post.excerpt),
       tags: post.tags ?? [],
