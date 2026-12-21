@@ -70,9 +70,9 @@ export const Projects = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        {/* One project per row: preview on the left, details on the right. */}
+        <div className="flex flex-col gap-6">
           {projects.map((p, i) => {
-            const featured = i === 0;
             const href = `/projects/${p.slug}`;
             const alt = `${p.title} : ${p.tagline[lang]}`;
             return (
@@ -81,36 +81,32 @@ export const Projects = () => {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: featured ? 0 : (i % 2) * 0.08 }}
-                className={`group relative rounded-2xl border border-border bg-card/40 p-4 transition-colors hover:border-primary/40 sm:p-5 ${
-                  featured ? "md:col-span-2 md:grid md:grid-cols-5 md:items-center md:gap-8" : ""
-                }`}
+                transition={{ duration: 0.5 }}
+                className={"group relative flex flex-col rounded-2xl border border-border bg-card/40 p-4 transition-colors hover:border-primary/40 sm:p-5 md:grid md:grid-cols-5 md:items-center md:gap-8"}
               >
-                <Link to={href} className={`block ${featured ? "md:col-span-3" : ""}`} aria-label={p.title}>
-                  <BrowserPreview p={p} alt={alt} tall={featured} />
+                <Link to={href} className="block md:col-span-3" aria-label={p.title}>
+                  <BrowserPreview p={p} alt={alt} tall />
                 </Link>
 
-                <div className={`mt-5 ${featured ? "md:col-span-2 md:mt-0" : ""}`}>
+                <div className="mt-5 flex flex-col md:col-span-2 md:mt-0">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                     <span className="text-primary">#{String(i + 1).padStart(2, "0")}</span>
                     <span className="h-px w-4 bg-border" />
-                    <span>{p.category[lang]}</span>
-                    <span className="ml-auto">{p.year}</span>
+                    <span className="min-w-0 truncate">{p.category[lang]}</span>
+                    <span className="ml-auto shrink-0">{p.year}</span>
                   </div>
 
-                  <h3 className={`mt-3 font-semibold tracking-tight ${featured ? "text-3xl md:text-4xl" : "text-2xl"}`}>
+                  <h3 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
                     <Link to={href} className="transition-colors hover:text-primary">
                       {p.title}
                     </Link>
                   </h3>
                   <p className="mt-2 text-muted-foreground">{p.tagline[lang]}</p>
-                  {featured && (
-                    <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{p.description[lang]}</p>
-                  )}
+                  <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{p.description[lang]}</p>
 
                   {p.stack.length > 0 && (
                     <p className="mt-4 font-mono text-xs text-foreground/70">
-                      {p.stack.slice(0, featured ? 7 : 4).join(" / ")}
+                      {p.stack.slice(0, 7).join(" / ")}
                     </p>
                   )}
 
