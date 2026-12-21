@@ -7,8 +7,8 @@ import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
 import { api, resolveMediaUrl } from "@/lib/api";
 import { SITE_URL, breadcrumb, clip, useSeo } from "@/lib/seo";
+import { shownLang, type Bi } from "@/lib/bilingual";
 
-interface Bi { fr: string; en: string }
 interface Post {
   slug: string;
   title: Bi;
@@ -22,9 +22,12 @@ interface Post {
 const BlogPost = () => {
   const { slug = "" } = useParams();
   const { i18n } = useTranslation();
-  const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
+  const uiLang = i18n.language?.startsWith("fr") ? "fr" : "en";
   const [post, setPost] = useState<Post | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
+  // Article language: the reader's, or the only one the article is written in.
+  const lang = post ? shownLang(post, uiLang) : uiLang;
+  const fallback = lang !== uiLang;
 
   useEffect(() => {
     let active = true;
@@ -64,7 +67,7 @@ const BlogPost = () => {
             publisher: { "@id": `${SITE_URL}/#person` },
           },
           breadcrumb([
-            { name: lang === "fr" ? "Accueil" : "Home", path: "/" },
+            { name: uiLang === "fr" ? "Accueil" : "Home", path: "/" },
             { name: "Blog", path: "/blog" },
             { name: post.title[lang], path: `/blog/${post.slug}` },
           ]),
@@ -74,7 +77,7 @@ const BlogPost = () => {
 
   const back = (
     <Link to="/blog" className="inline-flex items-center gap-2 text-sm link-accent">
-      <ArrowLeft className="h-4 w-4" /> {lang === "fr" ? "Tous les articles" : "All articles"}
+      <ArrowLeft className="h-4 w-4" /> {uiLang === "fr" ? "Tous les articles" : "All articles"}
     </Link>
   );
 
@@ -83,11 +86,30 @@ const BlogPost = () => {
       <Navbar />
       <main className="container-px mx-auto max-w-3xl pb-20 pt-32">
         {back}
-        {state === "loading" && <p className="mt-10 text-muted-foreground">{lang === "fr" ? "Chargement…" : "Loading…"}</p>}
-        {state === "error" && <p className="mt-10 text-muted-foreground">{lang === "fr" ? "Article introuvable." : "Article not found."}</p>}
+        {state === "loading" && <p className="mt-10 text-muted-foreground">{uiLang === "fr" ? "Chargement…" : "Loading…"}</p>}
+        {state === "error" && <p className="mt-10 text-muted-foreground">{uiLang === "fr" ? "Article introuvable." : "Article not found."}</p>}
         {state === "ok" && post && (
           <article className="mt-8">
-            <h1 className="headline text-[clamp(2.2rem,7vw,4.5rem)]">
+            {fallback && (
+              <p className="mb-6 rounded-lg border border-border bg-card/60 px-4 py-3 text-sm text-muted-foreground">
+                {uiLang === "fr"
+                  ? "Cet article n'existe pour l'instant qu'en anglais."
+                  : "This article is only available in French for now."}{" "}
+                <button type="button" onClick={() => i18n.changeLanguage(lang)} className="link-accent font-medium">
+                  {uiLang === "fr" ? "Passer le site en anglais" : "Switch the site to French"}
+                </button>
+              </p>
+            )}
+            {!fallback && post.title[lang === "fr" ? "en" : "fr"]?.trim() && (
+              <button
+                type="button"
+                onClick={() => i18n.changeLanguage(lang === "fr" ? "en" : "fr")}
+                className="mb-4 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+              >
+                {lang === "fr" ? "Read in English →" : "Lire en français →"}
+              </button>
+            )}
+            <h1 lang={lang} className="headline text-[clamp(2.2rem,7vw,4.5rem)]">
               <SplitText text={post.title[lang]} immediate />
             </h1>
             {post.publishedAt && (
@@ -98,7 +120,7 @@ const BlogPost = () => {
             {post.cover && (
               <img src={resolveMediaUrl(post.cover)} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-border object-cover" />
             )}
-            <div className="mt-8 whitespace-pre-wrap text-base leading-relaxed text-foreground/90">
+            <div lang={lang} className="mt-8 whitespace-pre-wrap text-base leading-relaxed text-foreground/90">
               {post.content[lang]}
             </div>
             <div className="mt-12 border-t border-border pt-8">{back}</div>
