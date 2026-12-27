@@ -6,7 +6,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SplitText } from "@/components/anim/SplitText";
 import type { Project } from "@/data/projects";
+import { ProjectCover } from "@/components/ProjectCover";
 import { resolveMediaUrl } from "@/lib/api";
+import { sitePreviewUrl } from "@/lib/sitePreview";
 import { useApiState } from "@/lib/useApiData";
 import { SITE_URL, breadcrumb, clip, useSeo } from "@/lib/seo";
 
@@ -16,7 +18,7 @@ const ProjectDetail = () => {
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
   const { data: projects, loaded } = useApiState<Project[]>("/projects", []);
   const project = projects.find((p) => p.slug === slug);
-  const cover = project?.cover ? resolveMediaUrl(project.cover) : undefined;
+  const cover = resolveMediaUrl(project?.cover) || sitePreviewUrl(project?.liveUrl) || undefined;
 
   useSeo({
     title: project ? `${project.title} : ${project.tagline[lang]}` : t("nav.projects"),
@@ -127,7 +129,15 @@ const ProjectDetail = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-12 overflow-hidden rounded-2xl border border-border"
         >
-          <img src={resolveMediaUrl(project.cover)} alt={project.title} className="aspect-[16/9] w-full object-cover" />
+          <ProjectCover
+            key={project.slug}
+            cover={project.cover}
+            liveUrl={project.liveUrl}
+            title={project.title}
+            alt={project.title}
+            lazy={false}
+            className="aspect-[16/9] w-full object-cover object-top"
+          />
         </motion.div>
 
         {/* meta + description */}

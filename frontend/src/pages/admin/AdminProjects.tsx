@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { api, resolveMediaUrl, uploadFile } from "@/lib/api";
 import { FileUpload } from "./FileUpload";
+import { ProjectCover } from "@/components/ProjectCover";
+import { sitePreviewUrl } from "@/lib/sitePreview";
 
 interface Bi { fr: string; en: string }
 interface BiList { fr: string[]; en: string[] }
@@ -137,7 +139,13 @@ const AdminProjects = () => {
           </Field>
 
           <Field label="Stack — séparé par des virgules"><Input value={e.stack.join(", ")} onChange={(ev) => set({ stack: ev.target.value.split(",").map((s) => s.trim()).filter(Boolean) })} /></Field>
-          <Field label="Image de couverture"><FileUpload value={e.cover} onChange={(url) => set({ cover: url })} /></Field>
+          <Field label="Image de couverture (optionnel)">
+            <FileUpload value={e.cover} onChange={(url) => set({ cover: url })} />
+            <p className="text-xs text-muted-foreground">Laissez vide pour afficher un aperçu automatique du « Lien du site ».</p>
+            {!e.cover && sitePreviewUrl(e.liveUrl) && (
+              <ProjectCover key={e.liveUrl} liveUrl={e.liveUrl} title={e.title} alt="Aperçu automatique" className="h-24 w-40 rounded-md border border-border object-cover object-top" />
+            )}
+          </Field>
           <Field label="Galerie — une URL par ligne">
             <div className="space-y-2">
               <Textarea rows={3} value={e.gallery.join("\n")} onChange={(ev) => set({ gallery: ev.target.value.split("\n").map((s) => s.trim()).filter(Boolean) })} />
@@ -224,11 +232,7 @@ const AdminProjects = () => {
         <div className="space-y-2">
           {list.map((p) => (
             <div key={p.id} className="card-surface flex items-center gap-3 p-3">
-              {p.cover ? (
-                <img src={resolveMediaUrl(p.cover)} alt="" className="h-12 w-16 shrink-0 rounded-md object-cover" />
-              ) : (
-                <div className="h-12 w-16 shrink-0 rounded-md bg-secondary" />
-              )}
+              <ProjectCover key={`${p.cover}|${p.liveUrl}`} cover={p.cover} liveUrl={p.liveUrl} title="" alt="" className="h-12 w-16 shrink-0 rounded-md object-cover object-top" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{p.title}</p>
                 <p className="truncate text-xs text-muted-foreground">/{p.slug} · {p.year} · {p.published ? "publié" : "brouillon"}</p>

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { SplitText } from "@/components/anim/SplitText";
 import type { Project } from "@/data/projects";
-import { resolveMediaUrl } from "@/lib/api";
+import { ProjectCover } from "@/components/ProjectCover";
 import { useApiData } from "@/lib/useApiData";
 
 const hostOf = (p: Project) => {
@@ -30,19 +30,15 @@ const BrowserPreview = ({ p, alt, tall }: { p: Project; alt: string; tall?: bool
       </span>
     </div>
     <div className={`relative overflow-hidden ${tall ? "aspect-[16/11]" : "aspect-[16/10]"}`}>
-      {p.cover ? (
-        // Hovering slowly scrolls the screenshot, like skimming the real page.
-        <img
-          src={resolveMediaUrl(p.cover)}
-          alt={alt}
-          loading="lazy"
-          className="h-full w-full object-cover object-top transition-[object-position] duration-[3000ms] ease-in-out group-hover:object-bottom"
-        />
-      ) : (
-        <div className="headline grid h-full w-full place-items-center bg-secondary text-3xl text-muted-foreground">
-          {p.title}
-        </div>
-      )}
+      {/* Hovering slowly scrolls the image, like skimming the real page. */}
+      <ProjectCover
+        key={`${p.cover}|${p.liveUrl}`}
+        cover={p.cover}
+        liveUrl={p.liveUrl}
+        title={p.title}
+        alt={alt}
+        className="h-full w-full object-cover object-top transition-[object-position] duration-[3000ms] ease-in-out group-hover:object-bottom"
+      />
     </div>
   </div>
 );
